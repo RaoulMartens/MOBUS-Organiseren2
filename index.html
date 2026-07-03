@@ -8,15 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=93" />
   </head>
   <body data-phase="strategy">
     
-    <!-- SVG sketchy filter template -->
+    <!-- SVG sketchy filter templates -->
     <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
       <defs>
-        <filter id="sketchy-filter" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="8000" height="8000">
-          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <!-- Default filter for small elements (using objectBoundingBox) -->
+        <filter id="sketchy-filter" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <!-- Large filter for connection lines (using userSpaceOnUse with canvas dimensions) -->
+        <filter id="sketchy-filter-large" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2400" height="2400">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" result="noise" />
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
@@ -30,10 +36,6 @@
       <div class="toolbar-divider"></div>
       <div class="toolbar-section">
         <div class="filter-group">
-          <span class="control-label">Perspectief</span>
-          <div class="chip-row" id="lensFilters"></div>
-        </div>
-        <div class="filter-group">
           <span class="control-label">Status</span>
           <div class="toggle-row" id="stateFilters"></div>
         </div>
@@ -42,12 +44,12 @@
 
     <!-- Time Budget Card (top-left) -->
     <div class="time-budget-card" id="timeBudgetCard">
-      <h3>Fase Tijdlijn</h3>
+      <h3>Fase tijdlijn</h3>
       <div class="time-budget-row">
-        <span class="budget-label" id="timePeriodLabel">Duur:</span>
+        <span class="budget-label" id="timePeriodLabel">Periode:</span>
         <span class="budget-value" id="timePeriodValue">3 weken (15 dagen)</span>
       </div>
-      <div class="time-budget-row">
+      <div class="time-budget-row time-status-row">
         <span class="budget-label" id="timeStatusLabel">Gepland:</span>
         <span class="budget-value" id="plannedDaysValue">0 dagen</span>
       </div>
@@ -56,22 +58,24 @@
     <!-- Mini Legend Card (bottom-left, above Time Budget) -->
     <div class="legend-card" id="legendCard">
       <h3>Legenda</h3>
-      <div class="legend-row">
-        <svg class="legend-line-svg" viewBox="0 0 50 12" style="height: 12px;">
-          <path d="M 2 6 L 48 6" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8, 6" />
-        </svg>
-        <div class="legend-text">
-          <span class="legend-label">Inzichtrelatie</span>
-          <span class="legend-desc">Een inzicht uit deze activiteit stuurt een volgende activiteit.</span>
+      <div class="legend-content">
+        <div class="legend-visuals" aria-hidden="true">
+          <svg class="legend-insight-svg" viewBox="0 0 230 22">
+            <path d="M 2 11 L 228 11" fill="none" stroke="var(--ink)" stroke-width="7" stroke-dasharray="17, 17" />
+          </svg>
+          <svg class="legend-boundary-svg" viewBox="0 0 80 115">
+            <line x1="40" y1="4" x2="40" y2="111" stroke="rgba(95, 153, 190, 0.72)" stroke-width="7" stroke-dasharray="13, 15" />
+          </svg>
         </div>
-      </div>
-      <div class="legend-row" style="margin-top: 12px;">
-        <svg class="legend-line-svg" viewBox="0 0 50 30" style="height: 30px; margin-top: 0;">
-          <line x1="25" y1="2" x2="25" y2="28" stroke="rgba(17, 17, 15, 0.35)" stroke-width="3.5" stroke-dasharray="6, 5" />
-        </svg>
-        <div class="legend-text">
-          <span class="legend-label">Fasegrens</span>
-          <span class="legend-desc">Scheiding tussen Observe, Reflect en Make.</span>
+        <div class="legend-copy">
+          <div class="legend-copy-block">
+            <span class="legend-label">Inzichtrelatie</span>
+            <span class="legend-desc">Een inzicht uit deze activiteit stuurt een volgende activiteit.</span>
+          </div>
+          <div class="legend-copy-block">
+            <span class="legend-label">Fasegrens</span>
+            <span class="legend-desc">Scheiding tussen observe reflect en make.</span>
+          </div>
         </div>
       </div>
     </div>
@@ -96,31 +100,20 @@
         <!-- Hills Area (centered above Reflect) -->
         <section class="hills-zone" aria-label="Hills">
           <div class="hill-rail" id="hillRail"></div>
-          <!-- Arrow pointing from Hills to Loop -->
-          <div class="down-arrow-connector">
-            <svg viewBox="0 0 24 50" width="24" height="50">
-              <path d="M12 0 L12 40 M6 34 L12 40 L18 34" fill="none" stroke="#11110f" stroke-width="3" stroke-linecap="round" filter="url(#sketchy-filter)" />
-            </svg>
-          </div>
         </section>
 
         <!-- Center Loop & Stage Labels -->
         <section class="loop-stage" aria-label="Observe Reflect Make procesloop">
           <div class="loop-wrapper">
-            <svg class="infinity-loop" viewBox="0 0 1200 500" role="img" aria-label="Infinity loop met Observe, Reflect en Make">
+            <svg class="infinity-loop" viewBox="0 0 910 398" role="img" aria-label="Infinity loop met Observe, Reflect en Make">
               <path
-                class="loop-shadow"
-                d="M 600 250 C 400 470, 100 420, 100 250 C 100 80, 400 30, 600 250 C 800 470, 1100 420, 1100 250 C 1100 80, 800 30, 600 250"
-              />
-              <path
-                class="loop-line"
-                d="M 600 250 C 400 470, 100 420, 100 250 C 100 80, 400 30, 600 250 C 800 470, 1100 420, 1100 250 C 1100 80, 800 30, 600 250"
-                filter="url(#sketchy-filter)"
+                class="loop-fill"
+                d="M710.938 398C611.662 398 531.298 321.3 454.659 240.477C378.162 321.243 297.968 398 199.063 398C89.2938 398 0 308.706 0 199C0 89.2657 89.2938 0 199.063 0C297.968 0 378.162 76.7856 454.659 157.551C531.298 76.7003 611.662 0 710.938 0C820.678 0 910 89.2657 910 199C910 308.706 820.678 398 710.938 398ZM493.703 199C565.138 274.506 633.815 341.143 710.938 341.143C789.34 341.143 853.125 277.378 853.125 199C853.125 120.622 789.34 56.8571 710.938 56.8571C633.815 56.8571 565.138 123.465 493.703 199ZM199.063 56.8571C120.66 56.8571 56.875 120.622 56.875 199C56.875 277.378 120.66 341.143 199.063 341.143C275.73 341.143 344.293 274.449 415.614 199C344.293 123.551 275.73 56.8571 199.063 56.8571Z"
               />
             </svg>
 
             <!-- Organic dots and labels on the loop -->
-            <div class="loop-point observe-point" style="left: 8.333%; top: 50%;">
+            <div class="loop-point observe-point" style="left: 3.125%; top: 50%;">
               <span class="loop-dot"></span>
               <span class="loop-label">Observe</span>
             </div>
@@ -128,7 +121,7 @@
               <span class="loop-dot"></span>
               <span class="loop-label">Reflect</span>
             </div>
-            <div class="loop-point make-point" style="left: 91.667%; top: 50%;">
+            <div class="loop-point make-point" style="left: 96.875%; top: 50%;">
               <span class="loop-dot"></span>
               <span class="loop-label">Make</span>
             </div>
@@ -185,7 +178,7 @@
             
             <!-- 4. Image preview -->
             <div class="activity-image-preview" style="display: none;">
-              <img src="" alt="Voorbeeld" />
+              <img src="" alt="Voorbeeld" loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -256,7 +249,7 @@
           
           <div class="modal-body-grid">
             <section class="modal-section-full" id="modalSectionWhy">
-              <h2>Waarom deze activiteit in de MOBUS-case?</h2>
+              <h2>Waarom?</h2>
               <p></p>
             </section>
             
@@ -271,27 +264,41 @@
             </section>
             
             <section class="modal-section-full" id="modalSectionInsight">
-              <h2>Resultaat / Inzicht</h2>
-              <p class="handwriting-text"></p>
-            </section>
-            
-            <section class="modal-section-full" id="modalSectionSteering">
-              <h2>Ontwerpbesluit / Vervolgstap</h2>
+              <h2>Inzicht</h2>
               <p class="handwriting-textHighlight"></p>
             </section>
             
-            <section class="modal-section-full" id="modalSectionEvidence">
-              <h2>Bewijsvoering / Output</h2>
-              <div class="evidence-file-badge">
-                <svg viewBox="0 0 24 24" width="16" height="16">
-                  <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2M13 9V3.5L18.5 9H13Z" fill="var(--ink)" />
-                </svg>
-                <span id="modalEvidenceFilename"></span>
+            <section class="modal-section-full" id="modalSectionSteering">
+              <h2>Vervolgstap</h2>
+              <p class="handwriting-text"></p>
+            </section>
+
+            <section class="modal-section-full modal-mini-loop" id="modalMiniLoop">
+              <div class="mini-loop-stage" aria-label="Mini-loop activiteitfases">
+                <img class="mini-loop-svg" src="images/loop.svg?v=60" alt="" aria-hidden="true" />
+                <label class="mini-loop-choice mini-loop-observe">
+                  <span>Observe</span>
+                  <input type="radio" name="activityMiniLoopPhase" value="Observe" />
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="mini-loop-choice mini-loop-reflect">
+                  <span>Reflect</span>
+                  <input type="radio" name="activityMiniLoopPhase" value="Reflect" />
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="mini-loop-choice mini-loop-make">
+                  <span>Make</span>
+                  <input type="radio" name="activityMiniLoopPhase" value="Make" />
+                  <i aria-hidden="true"></i>
+                </label>
               </div>
-              <div class="modal-image-preview" style="display: none; margin-top: 10px; border: 2.5px solid var(--ink); border-radius: 4px; overflow: hidden; cursor: pointer; max-height: 200px; max-width: 300px; background: white; box-shadow: 4px 4px 0 rgba(17, 17, 15, 0.15);">
-                <img src="" alt="Voorbeeld" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+              <div class="mini-loop-connector" aria-hidden="true"></div>
+              <div class="mini-loop-detail">
+                <h2 id="miniLoopDetailTitle">Reflect</h2>
+                <p id="miniLoopDetailText"></p>
               </div>
             </section>
+            
           </div>
         </article>
       </div>
@@ -331,14 +338,6 @@
       </div>
     </div>
 
-    <!-- Floating Zoom Controls (bottom-right) -->
-    <div class="zoom-controls">
-      <button id="zoomOut" title="Zoom uit" aria-label="Zoom uit">&minus;</button>
-      <span id="zoomLevel" class="zoom-level">85%</span>
-      <button id="zoomIn" title="Zoom in" aria-label="Zoom in">&plus;</button>
-      <button id="zoomReset" title="Reset zoom" aria-label="Reset zoom">Reset</button>
-    </div>
-
     <!-- Lightbox Modal for Image Preview -->
     <div class="activity-modal-overlay" id="imageLightboxModal" aria-hidden="true">
       <div class="activity-modal-container" style="width: auto; max-width: 90vw; background: transparent; border: none; box-shadow: none; align-items: center;">
@@ -347,6 +346,11 @@
       </div>
     </div>
 
-    <script src="app.js"></script>
+    <!-- Connection Edit Mode Helper Banner -->
+    <div class="connection-edit-banner" id="connectionEditBanner">
+      Klik op startkaart en daarna op doelkaart om verbinding te leggen of te verwijderen.
+    </div>
+
+    <script src="app.js?v=93"></script>
   </body>
 </html>

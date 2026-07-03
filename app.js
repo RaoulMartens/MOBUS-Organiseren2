@@ -7,24 +7,54 @@ const processStates = [
 
 const flagColors = ["#9d4edd", "#ff70a6", "#06d6a0", "#339af0"];
 
-const activityConnections = {
+const defaultActivityConnections = {
   strategy: [
-    { from: { id: "strategy-act-6", stage: "Reflect" }, to: { id: "strategy-act-4", stage: "Observe" } },
+    { from: { type: "hill", id: "strategy-hill-2" }, to: { id: "strategy-act-1", stage: "Reflect" } },
+    { from: { id: "strategy-act-1", stage: "Reflect" }, to: { id: "strategy-artifact-team-canvas", stage: "Make" } },
+    { from: { id: "strategy-act-1", stage: "Reflect" }, to: { id: "strategy-act-3", stage: "Observe" } },
+    { from: { id: "strategy-act-3", stage: "Observe" }, to: { id: "strategy-artifact-literatuurstudie", stage: "Make" } },
+    { from: { id: "strategy-act-3", stage: "Observe" }, to: { id: "strategy-act-9", stage: "Reflect" } },
+    { from: { id: "strategy-act-6", stage: "Observe" }, to: { id: "strategy-act-4", stage: "Observe" } },
     { from: { id: "strategy-act-4", stage: "Observe" }, to: { id: "strategy-act-7", stage: "Observe" } },
-    { from: { id: "strategy-act-4", stage: "Observe" }, to: { id: "strategy-act-5", stage: "Make" } }
+    { from: { id: "strategy-act-4", stage: "Observe" }, to: { id: "strategy-act-5", stage: "Reflect" } },
+    { from: { id: "strategy-act-5", stage: "Reflect" }, to: { id: "strategy-artifact-empathy-maps", stage: "Make" } },
+    { from: { id: "strategy-act-2", stage: "Reflect" }, to: { id: "strategy-act-8", stage: "Reflect" } },
+    { from: { id: "strategy-act-2", stage: "Reflect" }, to: { id: "strategy-artifact-ucdc", stage: "Make" } },
+    { from: { id: "strategy-act-8", stage: "Reflect" }, to: { id: "strategy-artifact-product-definition", stage: "Make" } },
+    { from: { id: "strategy-act-9", stage: "Reflect" }, to: { type: "playback" } },
+    { from: { id: "strategy-act-3", stage: "Observe" }, to: { type: "playback" } },
+    { from: { id: "strategy-act-8", stage: "Reflect" }, to: { type: "playback" } }
   ],
   concept: [
-    { from: { id: "concept-act-1", stage: "Reflect" }, to: { id: "concept-act-2", stage: "Make" } },
-    { from: { id: "concept-act-2", stage: "Make" }, to: { id: "concept-act-4", stage: "Make" } },
-    { from: { id: "concept-act-4", stage: "Make" }, to: { id: "concept-act-3", stage: "Reflect" } },
-    { from: { id: "concept-act-3", stage: "Reflect" }, to: { id: "concept-act-5", stage: "Reflect" } }
+    { from: { type: "hill", id: "concept-hill-1" }, to: { id: "concept-act-1a", stage: "Observe" } },
+    { from: { type: "hill", id: "concept-hill-2" }, to: { id: "concept-act-1b", stage: "Observe" } },
+    { from: { type: "hill", id: "concept-hill-3" }, to: { id: "concept-act-1c", stage: "Observe" } },
+    { from: { id: "concept-act-1a", stage: "Observe" }, to: { id: "concept-act-2a", stage: "Reflect" } },
+    { from: { id: "concept-act-1b", stage: "Observe" }, to: { id: "concept-act-2b", stage: "Reflect" } },
+    { from: { id: "concept-act-1c", stage: "Observe" }, to: { id: "concept-act-2c", stage: "Reflect" } },
+    { from: { id: "concept-act-2a", stage: "Reflect" }, to: { id: "concept-artifact-ideeen-1", stage: "Make" } },
+    { from: { id: "concept-act-2b", stage: "Reflect" }, to: { id: "concept-artifact-ideeen-2", stage: "Make" } },
+    { from: { id: "concept-act-2c", stage: "Reflect" }, to: { id: "concept-artifact-ideeen-3", stage: "Make" } },
+    { from: { id: "concept-act-2a", stage: "Reflect" }, to: { id: "concept-artifact-poster-speelse-blokkade", stage: "Make" } },
+    { from: { id: "concept-act-2b", stage: "Reflect" }, to: { id: "concept-artifact-poster-cognitieve-coupe", stage: "Make" } },
+    { from: { id: "concept-act-2c", stage: "Reflect" }, to: { id: "concept-artifact-poster-bouw-eerst", stage: "Make" } },
+    { from: { id: "concept-artifact-poster-speelse-blokkade", stage: "Make" }, to: { id: "concept-act-3", stage: "Reflect" } },
+    { from: { id: "concept-artifact-poster-cognitieve-coupe", stage: "Make" }, to: { id: "concept-act-3", stage: "Reflect" } },
+    { from: { id: "concept-artifact-poster-bouw-eerst", stage: "Make" }, to: { id: "concept-act-3", stage: "Reflect" } },
+    { from: { id: "concept-act-3", stage: "Reflect" }, to: { id: "concept-act-5", stage: "Reflect" } },
+    { from: { id: "concept-act-5", stage: "Reflect" }, to: { type: "playback" } }
   ],
   structure: [
+    { from: { type: "hill", id: "structure-hill-1" }, to: { id: "structure-act-2", stage: "Reflect" } },
+    { from: { type: "hill", id: "structure-hill-2" }, to: { id: "structure-act-2", stage: "Reflect" } },
+    { from: { id: "structure-act-1", stage: "Make" }, to: { id: "structure-artifact-content-inventory", stage: "Make" } },
     { from: { id: "structure-act-1", stage: "Make" }, to: { id: "structure-act-2", stage: "Reflect" } },
     { from: { id: "structure-act-2", stage: "Reflect" }, to: { id: "structure-act-3", stage: "Make" } },
+    { from: { id: "structure-act-3", stage: "Make" }, to: { id: "structure-artifact-user-flow", stage: "Make" } },
     { from: { id: "structure-act-3", stage: "Make" }, to: { id: "structure-act-5", stage: "Reflect" } },
     { from: { id: "structure-act-5", stage: "Reflect" }, to: { id: "structure-act-6", stage: "Observe" } },
-    { from: { id: "structure-act-6", stage: "Observe" }, to: { id: "structure-act-7", stage: "Reflect" } }
+    { from: { id: "structure-act-6", stage: "Observe" }, to: { id: "structure-act-7", stage: "Reflect" } },
+    { from: { id: "structure-act-7", stage: "Reflect" }, to: { type: "playback" } }
   ],
   detail: [
     { from: { id: "detail-act-1", stage: "Make" }, to: { id: "detail-act-3", stage: "Observe" } },
@@ -34,16 +64,38 @@ const activityConnections = {
     { from: { id: "detail-act-6", stage: "Observe" }, to: { id: "detail-act-7", stage: "Reflect" } },
     { from: { id: "detail-act-7", stage: "Reflect" }, to: { id: "detail-act-5", stage: "Make" } },
     { from: { id: "detail-act-5", stage: "Make" }, to: { id: "detail-act-9", stage: "Reflect" } },
-    { from: { id: "detail-act-5", stage: "Make" }, to: { id: "detail-act-8", stage: "Make" } }
+    { from: { id: "detail-act-5", stage: "Make" }, to: { id: "detail-act-8", stage: "Make" } },
+    { from: { id: "detail-act-5", stage: "Make" }, to: { id: "detail-act-10", stage: "Make" } },
+    { from: { id: "detail-act-11", stage: "Make" }, to: { id: "detail-act-12", stage: "Make" } },
+    { from: { id: "detail-act-8", stage: "Make" }, to: { type: "playback" } },
+    { from: { type: "hill", id: "detail-hill-2" }, to: { id: "detail-act-3", stage: "Observe" } }
   ]
+};
+
+const connectionsStorageKey = "bc73-activity-connections-v17";
+function loadConnections() {
+  const stored = localStorage.getItem(connectionsStorageKey);
+  if (!stored) return structuredClone(defaultActivityConnections);
+  try {
+    return JSON.parse(stored);
+  } catch (e) {
+    console.error("Error in loadConnections:", e);
+    return structuredClone(defaultActivityConnections);
+  }
 }
+
+function saveConnections() {
+  localStorage.setItem(connectionsStorageKey, JSON.stringify(activityConnections));
+}
+
+let activityConnections = loadConnections();
 
 const seedPhases = [
   {
     id: "strategy",
     title: "Strategy",
     subtitle: "Richting kiezen en aannames expliciet maken.",
-    period: "23 feb ➔ 23 mrt 2026",
+    period: "23 feb → 23 mrt 2026",
     status: "Voltooid",
     focusLabel: "Strategische focus",
     focusText: "In deze fase organiseerden we het proces rond de vraag wat MOBUS moet betekenen voor gebruikers, organisatie, technologie en ervaring.",
@@ -51,7 +103,7 @@ const seedPhases = [
       title: "Product definition toetsen en conceptthema’s kiezen",
       goal: "Product definition toetsen en conceptthema’s kiezen",
       evidence: "De product definition werd aangescherpt: MOBUS moet gebruikers niet fysiek verplaatsen, maar mentaal in beweging brengen.",
-      decision: "Van mobiliteitspronkstuk ➔ mentale mobiliteit. Thema's: sociale inspiratie, zintuiglijke prikkels en flexibele ruimte.",
+      decision: "Van mobiliteitspronkstuk → mentale mobiliteit. Thema's: sociale inspiratie, zintuiglijke prikkels en flexibele ruimte.",
       steering: "Focus naar gastvrijheid, echte ontmoeting, creativiteit en scenario’s zoals brainstorms en onderzoeksgesprekken.",
       fullEvidence: "De product definition werd aangescherpt: MOBUS moet gebruikers niet fysiek verplaatsen, maar mentaal in beweging brengen. De richting “mobiliteitspronkstuk” bleek te vaag en moeilijk concreet te maken.",
       fullDecision: "Besluit: MOBUS wordt niet georganiseerd als mobiliteitspronkstuk, maar als interactieve creatieve ruimte voor mentale beweging. De Concept-fase wordt georganiseerd rond drie thema’s: sociale inspiratie, zintuiglijke prikkels en flexibele/modulaire ruimte.",
@@ -65,50 +117,104 @@ const seedPhases = [
         activities: [
           {
             id: "strategy-act-1",
-            title: "Team Canvas invullen",
+            title: "Team Canvas",
             lens: "Business",
             state: "planned",
-            stages: ["Observe"],
+            stages: ["Reflect"],
             duration: 2,
             principle: "Diverse Empowered Teams",
-            goal: "Teamrollen organiseren rond MOBUS als creatieve ruimte.",
-            why: "MOBUS vraagt om samenwerking tussen ruimte, interactie, onderzoek, technologie en creativiteit. Daarom moest eerst duidelijk worden hoe het team samenwerkt, wie welke rol pakt en hoe beslissingen worden genomen.",
-            withWhom: "Intern team + Tugba als team captain/docent.",
-            how: "We hebben het Team Canvas ingevuld om rollen, afspraken, risico’s, waarden en samenwerking expliciet te maken.",
-            insight: "Kernresultaat: Rollen, afspraken en gezamenlijke purpose: structuurgerichte professionals fysiek en mentaal in beweging brengen. Resultaat: De gezamenlijke purpose werd: 'Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.'",
-            steering: "Consequentie voor proces: Deze purpose werd de eerste richtinggevende basis voor de Strategy-fase. Hierdoor konden latere activiteiten worden gekoppeld aan mentale beweging in plaats van alleen aan de bus als fysieke ruimte.",
+            goal: "Teamrollen organiseren rond MOBUS als creatieve ruimte",
+            why: "Een groot ingewikkeld project vraagt om efficiente samenwerking. Daarom moest eerst duidelijk worden hoe het team samenwerkt, wie welke rol pakt en hoe beslissingen worden genomen.",
+            withWhom: "Intern team + Tugba als team captain",
+            how: "We hebben het team canvas template ingevuld. We zijn begonnen vanuit de purpose, en hebben vervolgens rolverdeling, common goals, personal goals, values, needs, rules. strengths en weaknesses ingevuld.",
+            insight: "Dit is vooral het eerste moment waar we met het team op een lijn kwamen over de purpose binnen onze casus. ''Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.''",
+            steering: "Het als team bepalen van de purpose heeft geholpen om de thema's van onze individuele literatuurstudies te bepalen. Het deel ''nieuwe perspectieven (creativiteit)'' werd hierin mijn onderdeel.",
             evidence: "Team Canvas, teamrollen, afspraken, risico’s en eerste purpose.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "Een groot ingewikkeld project vraagt om efficiente samenwerking. Daarom moest eerst duidelijk worden hoe het team samenwerkt, wie welke rol pakt en hoe beslissingen worden genomen.",
+              Reflect: "Dit is vooral het eerste moment waar we met het team op een lijn kwamen over de purpose binnen onze casus. ''Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.''",
+              Make: "Het ingevulde team canvas."
+            }
           },
           {
             id: "strategy-act-2",
-            title: "Product Thinking toepassen",
-            lens: "UX Design + User",
+            title: "UCDC (Product thinking)",
+            lens: "Business",
             state: "planned",
             stages: ["Reflect"],
-            duration: 4,
+            duration: 3,
             principle: "Focus on User Outcomes",
-            goal: "MOBUS richten op mentale beweging, niet op de bus als object.",
-            why: "Bij MOBUS was de verleiding groot om te snel te denken in zichtbare oplossingen zoals schermen, AI, flexibele stoelen, interactieve technologie of de bus als innovatief object. Product Thinking hielp ons om eerst te bepalen wat MOBUS als product moet betekenen voor gebruiker, organisatie, techniek en ervaring.",
+            goal: "Business, gebruikers en context rondom MOBUS in kaart brengen.",
+            why: "Met het UCDC brachten we business, gebruikers, context, problemen, alternatieven en waardepropositie samen om scherper te bepalen welke belofte MOBUS moet waarmaken.",
+            withWhom: "Binnen het ontwerpteam, aangevuld met input vanuit team captain Tugba",
+            how: "We hebben het UCDC stap voor stap ingevuld: organisatiecontext, gebruikers, gebruikssituaties, problemen, motivaties, angsten, alternatieven, onderscheidend vermogen en de belofte van MOBUS. Daarna bespraken we welke aannames nog onderzocht of aangescherpt moesten worden.",
+            insight: "Het UCDC liet zien dat MOBUS vooral een ruimtelijke ervaring is. Door bestaande oplossingen te vergelijken kwamen we op het spoor van spatial design en besloten we docent Bram te spreken als expert in creative spaces.",
+            steering: "We plannen een expertgesprek met Bram in een latere fase om te onderzoeken welke ruimtelijke principes, sfeerkeuzes en interactievormen helpen om creativiteit in MOBUS te stimuleren.",
+            miniLoop: {
+              defaultStage: "Make",
+              Make: "Het invullen van het UCDC geeft ons het artefact."
+            },
+            evidence: "User Centered Design Canvas (UCDC)",
+          },
+          {
+            id: "strategy-act-8",
+            title: "Product definition (Product thinking)",
+            lens: "User",
+            state: "planned",
+            stages: ["Reflect"],
+            duration: 3,
+            principle: "Focus on User Outcomes",
+            goal: "Bepalen welk gebruikersprobleem MOBUS echt moet oplossen.",
+            why: "Om te voorkomen dat we te snel dachten in concrete oplossingen (zoals VR, schermen, flexibel meubilair). We moesten bepalen wat MOBUS als product moet betekenen voor gebruiker, organisatie, techniek en ervaring.",
             withWhom: "Volledige MOBUS-projectteam.",
-            how: "We analyseerden de MOBUS-case via drie stappen: 1. Business, Users & Understanding the Job (HAN, innovatie, mobiliteit, studenten, onderzoekers). 2. Product Thinking en Core UX (kernervaring aanwakkeren van creativiteit inplaats van showcasen). 3. Problem-Solution-Fit en Product Definition (van passieve werkhouding naar levende interactieve omgeving).",
+            how: "Op basis van het UCDC hebben we de problem-solution fit geanalyseerd. We stelden de problem space (passieve werkhouding en routine) en de solution space (verplaatsbare, interactieve creatieve omgeving) scherp en formuleerden de core UX.",
             insight: "Kernresultaat: MOBUS werd gedefinieerd als interactieve creatieve ruimte voor mentale beweging, niet als technologische showcase. Before: MOBUS als zichtbare showcase voor mobiliteit, innovatie en energietransitie. After: MOBUS als interactieve creatieve ruimte die gebruikers fysiek en mentaal in beweging brengt.",
             steering: "Consequentie voor proces: De vervolgactiviteiten gingen minder over uitstraling en positionering, en meer over gebruikersbehoeften, mentale modellen, creatief gedrag, ruimtebeleving en core user experience.",
-            evidence: "User Centered Design Canvas, product definition, overzicht van uitdagingen, gebruikersmotivaties, angsten en eerste core UX-formulering.",
+            evidence: "Product definition en core UX-formulering.",
+          },
+          {
+            id: "strategy-act-9",
+            title: "Affinity mapping",
+            lens: "UX Design + User",
+            state: "planned",
+            stages: ["Observe"],
+            duration: 3,
+            principle: "Focus on User Outcomes",
+            goal: "Onderzoeksinzichten vertalen naar gezamenlijke ontwerprichtingen voor MOBUS.",
+            why: "Na de individuele literatuurstudies hadden we veel losse inzichten over ruimte, prikkels, beweging, sociale veiligheid en creativiteit. Met affinity mapping wilden we deze inzichten samenbrengen, patronen ontdekken en bepalen welke thema's richtinggevend moesten worden voor het ontwerp van MOBUS.",
+            withWhom: "Binnen het ontwerpteam, op basis van de individuele literatuurstudies en bijbehorende onderzoeksinzichten.",
+            how: "We clusteren literatuurinzichten met affinity mapping in relevante thema's en kozen via dot voting drie hoofdthema's als basis voor de hills van de volgende fase.",
+            insight: "MOBUS moet gebruikers prikkelen zonder te overvragen, vrijheid bieden zonder richting te verliezen en beweging stimuleren zonder onrust te creeren. Ook moet de sociale veiligheid hoog zijn; wanneer dit goed zit staan de deuren open voor creativiteit.",
+            steering: "De drie gekozen thema's zijn vertaald naar eerste hills die richting geven aan de volgende ontwerpfase.\n\n• Intuitief uit routine\n• Frictieloze modulaire ruimte\n• Sociaal veilig creeren",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "Na de individuele literatuurstudies hadden we veel losse inzichten over ruimte, prikkels, beweging, sociale veiligheid en creativiteit. Met affinity mapping wilden we deze inzichten samenbrengen, patronen ontdekken en bepalen welke thema's richtinggevend moesten worden voor het ontwerp van MOBUS.",
+              Reflect: "MOBUS moet gebruikers prikkelen zonder te overvragen, vrijheid bieden zonder richting te verliezen en beweging stimuleren zonder onrust te creeren. Ook moet de sociale veiligheid hoog zijn; wanneer dit goed zit staan de deuren open voor creativiteit.",
+              Make: "We maakten een affinity map en vertaalden de clusters naar concrete How Might We-vragen."
+            },
+            evidence: "Affinity map met onderzoeksclusters en gekozen hoofdthema's.",
           },
           {
             id: "strategy-act-3",
-            title: "Literatuurstudie creativiteit & ruimte",
+            title: "Literatuurstudie creativiteit",
             lens: "UX Design + User",
             state: "planned",
             stages: ["Observe"],
             duration: 5,
             principle: "Restless Reinvention",
             goal: "Ruimtekennis vertalen naar ontwerpprincipes voor mentale beweging.",
-            why: "MOBUS moet gebruikers niet alleen een andere ruimte aanbieden, maar hen fysiek en mentaal uit vaste patronen halen. Daarom moest ik begrijpen hoe creativiteit wordt gestimuleerd en welke rol ruimte, prikkels en veiligheid daarin spelen.",
-            withWhom: "Individueel uitgevoerd, daarna ingebracht in het team tijdens reflectiemomenten.",
-            how: "Ik verdiepte mij in literatuur rond creativiteit, ruimte, cognitie en gedrag. Binnen het team was dit mijn individuele expertisegebied. Ik keek onder andere naar het Behavior Model van Fogg, waarin gedrag ontstaat door motivatie, vermogen en een prompt.",
-            insight: "Kernresultaat: Creativiteit ontstaat niet vanzelf door een andere ruimte; MOBUS moet actief voorwaarden creëren voor veiligheid, prikkels, beweging en speelsheid. Fogg-analyse leverde inzichten over de invloed van sfeer en ruimtelijke inrichting.",
-            steering: "Consequentie voor proces: Deze inzichten werden input voor latere concepten en prototypes. Ontwerpkeuzes over licht, geluid, opstelling, natuurlijke elementen en verrassende triggers konden daardoor beter worden onderbouwd.",
+            why: "MOBUS moet ervoor zorgen dat gebruikers nieuwe perspectieven vinden en uit vaste denkpatronen worden gehaald. Daarom moet ik begrijpen hoe creativiteit wordt gestimuleerd.",
+            withWhom: "Individueel uitgevoerd, daarna ingebracht in het team tijdens een reflectiemoment.",
+            how: "Het zoeken en analyseren van academische artikelen en ontwerprichtlijnen over de psychologische impact van omgevingsfactoren (zoals kleur, licht, opstelling en geluid) op creativiteit.",
+            insight: "• MOBUS moet speels en creatief gedrag veilig laten voelen.\n• Groene prikkels helpen gebruikers herstellen van cognitieve vermoeidheid.\n• MOBUS moet gebruikers uit hun automatische piloot halen.\n• Een kneedbare ruimte stimuleert beweging, samenwerking en nieuw denken.\n• Plezier en nieuwsgierigheid maken deelname spontaner en minder verplicht.",
+            steering: "De inzichten zijn meegenomen naar een reflectiemoment met het team waar we d.m.v. een affinity map hebben gekozen welke inzichten het belangrijkst zijn om in de volgende fase (Concept) op te focussen.",
+            miniLoop: {
+              defaultStage: "Reflect",
+              Observe: "Ik onderzocht waarom MOBUS gebruikers uit vaste denkpatronen moet halen en welke rol ruimte speelt bij creatief gedrag.",
+              Reflect: "De inzichten zijn meegenomen naar een reflectiemoment met het team waar we d.m.v. een affinity map hebben gekozen welke inzichten het belangrijkst zijn om in de volgende fase (Concept) op te focussen.",
+              Make: "De belangrijkste inzichten worden gebruikt als ontwerpprincipes voor de conceptfase: veiligheid, groene prikkels, beweging, samenwerking en nieuwsgierigheid."
+            },
             evidence: "Literatuurstudie_Ruimte_Cognitie_v1.pdf",
           },
           {
@@ -116,18 +222,24 @@ const seedPhases = [
             title: "Creatieve associatiesessie bij Connectr",
             lens: "Business",
             state: "adjustment",
-            stages: ["Reflect"],
+            stages: ["Observe"],
             duration: 2,
             principle: "Restless Reinvention",
             goal: "Business-taal ophalen rond anders denken, prikkels en autonomie.",
-            why: "Tijdens Connectr waren vooral stakeholders aanwezig vanuit de businesskant van de case. Omdat MOBUS ook organisatorisch begrepen en gedragen moet worden, hebben we deze groep actief betrokken in ons vooronderzoek.",
-            withWhom: "Business-stakeholders rond MOBUS, waaronder aanwezigen vanuit HAN en het College van Bestuur.",
-            how: "Oorspronkelijk hadden we ruim 15 minuten om onze richting toe te lichten en input op te halen. Tijdens de workshop werd dit ingekort naar 5 minuten. Daarom kozen we voor een snelle associatie-oefening rond drie begrippen: anders denken, prikkels en autonoom.",
-            insight: "Resultaat: Bij 'anders denken' kwamen woorden als inspiratie en onbekende omgeving terug. Bij 'prikkels' zagen we zowel positieve (licht, geluid) als negatieve (onrust, afleiding) associaties. Bij 'autonoom' kwamen zelfstandigheid en AI terug, maar ook spanning rond niet zelf beslissen. Before: Onze richting toelichten en daarna input ophalen. After: Direct een korte associatie-oefening inzetten.",
-            steering: "Door de onverwachte tijdsdruk zou een presentatie vooral zenden worden, terwijl we juist input nodig hadden van de aanwezige business-stakeholders. Daarom hebben we de activiteit aangepast naar een korte associatie-oefening rond anders denken, prikkels en autonomie. Zo konden we ondanks de beperkte tijd toch bruikbare input ophalen.",
-            shortSteeringTitle: "Presenteren\\\\nwerd input ophalen",
-            shortSteeringMeta: "Niveau: activiteit\\\\nAanleiding: tijdsdruk",
+            why: "Tijdens Connectr waren vooral stakeholders aanwezig vanuit de businesskant. Omdat MOBUS ook vanuit dit punt begrepen moet worden hebben we deze groep actief betrokken in ons onderzoek",
+            withWhom: "Business-stakeholders, aanwezigen vanuit HAN leidings posities zoals het college van bestuur.",
+            how: "Oorspronkelijk hadden we ruim 15 minuten om onze casus te presenteren, tijdens de worksop werd dit ingekort naar 5 minuten. Daarom hebben we bijgestuurd en gekozen voor een korte associatie oefening rond 3 relevante begrippen: anders denken, prikkels en autonoom. We verzochten de deelnemers alles op te schrijven waar ze aan dachten.",
+            insight: "• Autonomie wordt interessant wanneer MOBUS onverwachte momenten creëert, maar zonder dat gebruikers volledig de controle kwijtraken.\n• Prikkels worden niet alleen als inspiratie gezien, maar ook als iets dat kan schuren of prikken.\n• Technologie kan de ervaring koud of eenzaam maken als er geen sociale interactie tegenover staat.\n• Anders denken wordt gekoppeld aan vrijheid, maar kan snel te vaag worden zonder richting.",
+            steering: "De inzichten zijn meegenomen naar de playback, waar ze besproken werden en mede de hills van de concept fase bepaald hebben.",
+            shortSteeringTitle: "Presenteren\nwerd input ophalen",
+            shortSteeringMeta: "Niveau: activiteit\nAanleiding: tijdsdruk",
             evidence: "Gedigitaliseerde associaties rond anders denken, prikkels en autonoom.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "Tijdens Connectr waren vooral stakeholders aanwezig vanuit de businesskant. Omdat MOBUS ook vanuit dit punt begrepen moet worden hebben we deze groep actief betrokken in ons onderzoek",
+              Reflect: "• Autonomie wordt interessant wanneer MOBUS onverwachte momenten creëert, maar zonder dat gebruikers volledig de controle kwijtraken.\n• Prikkels worden niet alleen als inspiratie gezien, maar ook als iets dat kan schuren of prikken.\n• Technologie kan de ervaring koud of eenzaam maken als er geen sociale interactie tegenover staat.\n• Anders denken wordt gekoppeld aan vrijheid, maar kan snel te vaag worden zonder richting.",
+              Make: "Een tabel met de meest opvallende uitspraken per besproken term."
+            }
           }
         ],
       },
@@ -144,29 +256,41 @@ const seedPhases = [
             stages: ["Observe"],
             duration: 5,
             principle: "Diverse Empowered Teams",
-            goal: "Achterhalen hoe MOBUS waarde en draagvlak krijgt binnen HAN.",
-            why: "MOBUS moet niet alleen waardevol zijn voor gebruikers, maar ook passen binnen HAN. Daarom moesten we zicht krijgen op draagvlak, eigenaarschap, regelgeving, onderhoud en praktische inzetbaarheid.",
-            withWhom: "Diverse HAN-stakeholders vanuit organisatie, duurzaamheid, mobiliteit, onderzoek en facilitaire context.",
-            how: "We gebruikten semigestructureerde interviews om hun rol, ervaring en blik op MOBUS te begrijpen. We vroegen naar hun visie op de bus, organisatorische voorwaarden, beperkingen en wanneer MOBUS volgens hen waardevol zou zijn.",
-            insight: "Kernresultaat: Stakeholders zagen MOBUS niet eenduidig: deels als duurzaam/innovatief pronkstuk, deels als inspirerende werk- en vergaderruimte. Evaluatie maakte deze spanning rond de bus helder.",
-            steering: "Consequentie: Deze spanning werd meegenomen naar de reflectie: ontwerpen we MOBUS als showcase van innovatie, of als ruimte die creativiteit en nieuwe perspectieven activeert?",
+            goal: "Achterhalen hoe MOBUS waarde en draagvlak krijgt binnen de HAN.",
+            why: "Naast dat het belangrijk is om te focussen op de ervaring voor de gebruiker, is het voor levensvatbaarheid ook belangrijk dat de MOBUS past binnen de HAN. Daarom moesten we zicht krijgen op eigenaarschap, regelgeving en onderhoud.",
+            withWhom: "Diverse HAN medewerkers vanuit organisatie, duurzaamheid, mobiliteit en onderzoek",
+            how: "Door goed te kijken naar de achtergronden en expertises van de mensen die we interviewden, konden we gericht vragen stellen.",
+            insight: "• MOBUS moet prikkelen zonder te overprikkelen. Opdringerige techniek zorgt juist voor afstand.\n• MOBUS draait om mentale mobiliteit, niet om fysieke verplaatsing.\n• Technologie moet sociale ontmoeting versterken.\n• MOBUS moet duurzaamheid tastbaar en toekomstgericht maken. Zodat duurzaamheid niet \"geitenwollensokken\" overkomt.\n• Zonder eigenaarschap en beheer wordt MOBUS een dood project.\n• De MOBUS moet als innovatief pronkstuk ingezet kunnen worden.",
+            steering: "De inzichten zijn vervolgens verwerkt in Empathy maps. voor elk persoon is een empathy map ingevuld. De empathy maps zijn vervolgens gebruikt tijdens de playback om te kijken wat de meest waardevolle inzichten zijn om mee te nemen naar de conceptfase.",
             evidence: "Interviewnotities, stakeholderinzichten, businessperspectieven en input voor empathy maps.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "Naast dat het belangrijk is om te focussen op de ervaring voor de gebruiker, is het voor levensvatbaarheid ook belangrijk dat de MOBUS past binnen de HAN. Daarom moesten we zicht krijgen op eigenaarschap, regelgeving en onderhoud.",
+              Reflect: "• MOBUS moet prikkelen zonder te overprikkelen. Opdringerige techniek zorgt juist voor afstand.\n• MOBUS draait om mentale mobiliteit, niet om fysieke verplaatsing.\n• Technologie moet sociale ontmoeting versterken.\n• MOBUS moet duurzaamheid tastbaar en toekomstgericht maken. Zodat duurzaamheid niet \"geitenwollensokken\" overkomt.\n• Zonder eigenaarschap en beheer wordt MOBUS een dood project.\n• De MOBUS moet als innovatief pronkstuk ingezet kunnen worden.",
+              Make: "Het invullen van de empathy maps op basis van de meningen, normen en waarden van de belanghebbenden."
+            }
           },
           {
             id: "strategy-act-7",
-            title: "Co-creatiesessie voorbereiden",
-            lens: "User",
+            title: "Co-creatiesessie",
+            lens: "Business + User",
             state: "planned",
             stages: ["Observe"],
             duration: 3,
             principle: "Diverse Empowered Teams",
-            goal: "Met een 3D-MOBUS onze probleemstelling ruimtelijk toetsen.",
-            why: "De overgang van Strategy naar Concept vraagt om concrete validatiemethodes. Deze co-creatiesessie met 3D-modellen stelt ons in staat om de aannames over ruimtelijke herkenbaarheid en interactie direct te toetsen.",
-            withWhom: "Opdrachtgever, teamleden en geselecteerde co-creatie deelnemers.",
-            how: "Voorbereiden van een workshopstructuur waarin een fysiek 3D-model van de bus wordt gebruikt om indelingen en scenario's na te bootsen.",
-            insight: "Kernresultaat: De methode werd ontworpen om onze probleemstelling te kunnen bevestigen óf ontkrachten. Het legde de basis voor de Concept-fase.",
-            steering: "Consequentie: Direct doorstromen naar de Concept-fase met de 3D-werkplaten als leidraad.",
+            goal: "Met een 3D MOBUS prototype latente behoefte van belanghebbenen achterhalen.",
+            why: "We wilden toetsen of onze probleemstelling klopt met de businesscontext en stakeholderverwachtingen. Het 3D prototype maakte hun latente behoeften, praktische beperkingen en beeld van de MOBUS tastbaar.",
+            withWhom: "Diverse HAN medewerkers vanuit organisatie, duurzaamheid, mobiliteit en onderzoek",
+            how: "We hebben stakeholders met een 3D MOBUS prototype de ruimte laten inrichten. Tijdens het maken stelden we verdiepende vragen over hun keuzes, waarna we samen reflecteerden of onze probleemstelling nog klopte.",
+            insight: "Tijdens een van de sessies werd de MOBUS ingericht als een soort rustgevende treinreis, waarbij natuur werd benadrukt als essentieel hulpmiddel. Dit concept past bij onze litertuurstudie en nemen we dus mee naar de conceptfase",
+            steering: "Het inzicht wordt meegenomen naar de conceptfase, waar we natuur, rust en subtiele prikkels vertalen naar concrete MOBUS-interacties.",
             evidence: "Draaiboek co-creatiesessie and 3D-model werkplaten.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We wilden toetsen of onze probleemstelling klopt met de businesscontext en stakeholderverwachtingen. Het 3D prototype maakte hun latente behoeften, praktische beperkingen en beeld van de MOBUS tastbaar.",
+              Reflect: "Tijdens een van de sessies werd de MOBUS ingericht als een soort rustgevende treinreis, waarbij natuur werd benadrukt als essentieel hulpmiddel. Dit concept past bij onze litertuurstudie en nemen we dus mee naar de conceptfase",
+              Make: "In dit geval maakt de gebruiker ons artefact. we hebben zo inspiratie op kunnen doen over verschillende concepten en thema's voor in de MOBUS"
+            }
           },
         ],
       },
@@ -177,19 +301,79 @@ const seedPhases = [
         activities: [
           {
             id: "strategy-act-5",
-            title: "Empathy maps maken",
+            title: "Empathy maps",
             lens: "User + Business",
             state: "planned",
-            stages: ["Make"],
+            stages: ["Reflect"],
             duration: 3,
             principle: "Focus on User Outcomes",
-            goal: "Stakeholderinzichten vertalen naar behoeften en spanningen rond MOBUS.",
+            goal: "Stakeholderinzichten vertalen naar verwachtingen rond MOBUS.",
             why: "MOBUS raakt meerdere belangen: creativiteit, mobiliteit, duurzaamheid, vergaderen, innovatie, regelgeving, eigenaarschap en uitstraling. De empathy maps hielpen om deze belangen zichtbaar naast elkaar te zetten.",
             withWhom: "Intern team, op basis van interviews met stakeholders zoals logistieke medewerkers, onderzoekers, programmaleiders en HAN-medewerkers.",
             how: "We ordenden uitspraken en observaties in empathy maps. We keken naar wat stakeholders zeggen, denken, voelen, doen, zien en horen. Ook benoemden we pains en gains.",
-            insight: "Kernresultaat: De maps maakten zichtbaar dat MOBUS tegelijk inspirerend, bruikbaar, gedragen en niet te technisch of vaag moet worden. Resultaat: Terugkerende thema’s waren inspiratie, vergaderruimte, eigenaarschap, regelgeving, adoptie en voorkomen dat MOBUS stagneert.",
-            steering: "Consequentie: De empathy maps bevestigden dat MOBUS niet alleen aantrekkelijk moet zijn, maar ook een duidelijke eigenaar, context en gebruikswaarde nodig heeft.",
+            insight: "Stakeholders zien MOBUS niet alleen als creatieve ruimte, maar als iets dat pas werkt als prikkeling, sociale ontmoeting, duurzaamheid en eigenaarschap in balans zijn.",
+            steering: "De spanningen uit de empathy maps worden vertaald naar ontwerpcriteria voor prikkels, ontmoeting, duurzaamheid, eigenaarschap en positionering.",
             evidence: "Meerdere empathy maps voor verschillende stakeholderperspectieven.",
+          },
+          {
+            id: "strategy-artifact-product-definition",
+            title: "Product definition (Product thinking)",
+            lens: "User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 1,
+            goal: "Product definition (Product thinking)",
+            artifactOnly: true,
+            artifactLabel: "Product definition (Product thinking)",
+            image: "images/strategy/Product definition.jpg",
+          },
+          {
+            id: "strategy-artifact-ucdc",
+            title: "UCDC (Product thinking)",
+            lens: "Business",
+            state: "planned",
+            stages: ["Make"],
+            duration: 1,
+            goal: "UCDC (Product thinking)",
+            artifactOnly: true,
+            artifactLabel: "UCDC (Product thinking)",
+            image: "images/strategy/UCDC-web.jpg",
+          },
+          {
+            id: "strategy-artifact-team-canvas",
+            title: "Team Canvas",
+            lens: "Business",
+            state: "planned",
+            stages: ["Make"],
+            duration: 1,
+            goal: "Team Canvas",
+            artifactOnly: true,
+            artifactLabel: "Team Canvas",
+            image: "images/strategy/Team-canvas.jpg",
+          },
+          {
+            id: "strategy-artifact-empathy-maps",
+            title: "Empathy maps",
+            lens: "User + Business",
+            state: "planned",
+            stages: ["Make"],
+            duration: 1,
+            goal: "Empathy maps",
+            artifactOnly: true,
+            artifactLabel: "Empathy maps",
+            image: "images/strategy/empathy-map-1.jpg",
+          },
+          {
+            id: "strategy-artifact-literatuurstudie",
+            title: "Literatuurstudie creativiteit",
+            lens: "UX Design + User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 1,
+            goal: "Literatuurstudie creativiteit",
+            artifactOnly: true,
+            artifactLabel: "Literatuurstudie creativiteit",
+            image: "images/strategy/literatuurstudie.jpg",
           },
         ],
       },
@@ -199,7 +383,7 @@ const seedPhases = [
     id: "concept",
     title: "Concept",
     subtitle: "Ideeën verkennen, vergelijken en onderbouwen.",
-    period: "23 mrt ➔ 13 apr 2026",
+    period: "23 mrt → 13 apr 2026",
     status: "Voltooid",
     focusLabel: "Conceptuele focus",
     focusText: "In deze fase vertaalden we de strategische richting naar meerdere conceptmogelijkheden voor MOBUS, zodat we konden onderzoeken welke ervaring mentale beweging het sterkst oproept.",
@@ -212,6 +396,7 @@ const seedPhases = [
       fullEvidence: "Evaluatie: De Ademendr Wagon was interessant, maar te individueel voor een MOBUS-ervaring waarin samenwerking centraal staat. De Denk-Doe Bus sluit beter aan op fysieke input, digitale verwerking en subtiele ondersteuning vanuit de bus.",
       fullDecision: "Besluit: De Denk-Doe Bus wordt geselecteerd als de maakbare conceptrichting. De Ademende Wagon valt af omdat het te individueel is en samenwerking onvoldoende ondersteunt.",
       fullSteering: "Bijsturing: Twee concepten → één maakbare richting voor Structure. De Denk-Doe Bus wordt in de Structure-fase verder in detail uitgewerkt.",
+      image: "images/concept_denk_doe_bus.jpg"
     },
     hills: [
       {
@@ -220,36 +405,74 @@ const seedPhases = [
         focus: "Who: Vastgeroeste werkers. What: Worden intuïtief uit hun vaste denkpatroon gehaald. Wow: Zodat ze direct nieuwe perspectieven genereren.",
         activities: [
           {
-            id: "concept-act-1",
-            title: "Conceptkader scherpstellen",
+            id: "concept-act-1a",
+            title: "Conceptkader scherpstellen (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Observe"],
+            duration: 2,
+            principle: "Focus on User Outcomes",
+            goal: "Kaders bepalen voor een MOBUS-ervaring die gebruikers intuïtief uit vaste denkpatronen haalt.",
+            why: "We wilden voorkomen dat “anders denken” te abstract bleef. Daarom hebben we onderzocht welke voorwaarden nodig zijn om structuurgerichte gebruikers zonder te veel weerstand uit hun normale werkhouding te halen.",
+            withWhom: "Binnen het ontwerpteam, op basis van de gekozen hill, literatuurinzichten en eerder opgehaalde stakeholderinzichten.",
+            how: "We hebben per conceptrichting doel, context, key insight en relevante theorie uitgewerkt om duidelijke ontwerpcriteria voor de conceptfase te bepalen.",
+            insight: "Gebruikers willen wel nieuwe perspectieven ontwikkelen, maar stappen niet vanzelf uit hun routine. MOBUS moet anders gedrag niet uitleggen, maar intuïtief uitlokken.",
+            steering: "Deze kaders gebruiken we om te divergeren. De focus is niet om direct één perfect idee te bedenken, maar om een breed scala aan mogelijkheden te genereren en deze tastbaar te maken.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We onderzochten welke voorwaarden nodig zijn om structuurgerichte gebruikers zonder te veel weerstand uit hun normale werkhouding te halen.",
+              Reflect: "Gebruikers willen wel nieuwe perspectieven ontwikkelen, maar stappen niet vanzelf uit hun routine. MOBUS moet anders gedrag niet uitleggen, maar intuïtief uitlokken.",
+              Make: "We maakten drie conceptkaders die richting geven aan de ideevorming in de conceptfase."
+            },
+            evidence: "Conceptkader scherpstellen (Conceptstudie).",
+          },
+          {
+            id: "concept-act-2a",
+            title: "Ideeen genereren (Conceptstudie)",
             lens: "User",
             state: "planned",
             stages: ["Reflect"],
-            duration: 2,
-            principle: "Focus on User Outcomes",
-            goal: "De Hill vertalen naar een concreet conceptdoel voor mentale beweging.",
-            why: "De Strategy-fase had duidelijk gemaakt dat MOBUS draait om mentale mobiliteit. In Concept moest ik voorkomen dat ik te snel losse ideeën of features ging bedenken. Daarom stelde ik eerst een kader op: elk concept moest aantonen hoe MOBUS gebruikers intuïtief uit routine haalt en nieuwe perspectieven laat genereren.",
-            withWhom: "Individueel",
-            how: "Ik vertaalde de Hill naar een conceptingdoel. Daarbij bleef het einddoel hetzelfde, maar mochten key insight, context en relevante theorie per conceptalternatief verschillen.",
-            insight: "Kernresultaat: Alle conceptalternatieven kregen hetzelfde doel: structuurgerichte gebruikers helpen om vaste denkpatronen te doorbreken. Conceptingdoel: Het mentaal in beweging brengen van structuurgerichte studenten en professionals, zodat zij vaste denkpatronen doorbreken en tot creatieve innovatie en nieuwe perspectieven komen. Key insight: Structuurgerichte professionals willen wel nieuwe perspectieven ontwikkelen, maar ervaren een mentale blokkade door angst voor sociale afwijzing wanneer ze plotseling speels of afwijkend moeten doen.",
-            steering: "Consequentie voor proces: Dit kader voorkwam dat de Concept-fase een losse brainstorm werd. Elk alternatief moest te herleiden zijn naar mentale beweging, sociale veiligheid en het doorbreken van routine.",
-            evidence: "Conceptkader, Hill-koppeling (Alle Hills), key insight en uitgangspunt voor verbredende conceptstudie.",
+            duration: 3,
+            principle: "Restless Reinvention",
+            goal: "Vaste denkpatronen doorbreken met speelse frictie",
+            why: "We wilden “anders denken” concreet maken. Niet door gebruikers te vertellen dat ze creatief moeten zijn, maar door te onderzoeken hoe de MOBUS routinegedrag speels kan verstoren.",
+            withWhom: "Individueel, gebaseerd op de hill rond routine doorbreken en nieuwe perspectieven ontwikkelen.",
+            how: "Divergent modifiers zoals wat als we iets essentieels weglaten, wat als we frictie overdrijven en wat als de ruimte actief tegenwerkt. Daaruit ontstonden schetsen waarin de bus reageert op passiviteit, telefoongebruik, stilte, lichtgebrek of standaard vergadergedrag.",
+            insight: "Frictie kan helpen om routine te doorbreken, maar alleen als het tijdelijk, speels en betekenisvol voelt. Zodra het als straf of storing voelt, werkt het averechts.",
+            steering: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We wilden “anders denken” concreet maken door te onderzoeken hoe de MOBUS routinegedrag speels kan verstoren.",
+              Reflect: "Frictie kan helpen om routine te doorbreken, maar alleen als het tijdelijk, speels en betekenisvol voelt.",
+              Make: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn."
+            },
+            evidence: "Ideeen genereren (Conceptstudie).",
           },
           {
-            id: "concept-act-2",
-            title: "Verbredende conceptstudie",
+            id: "concept-artifact-ideeen-1",
+            title: "Ideeen genereren (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Restless Reinvention",
+            goal: "Ideeen genereren (conceptstudie).",
+            artifactOnly: true,
+            artifactLabel: "Ideeen genereren (conceptstudie).",
+            image: "images/concept/ideeen-genereren-conceptstudie-1.jpg",
+          },
+          {
+            id: "concept-artifact-poster-speelse-blokkade",
+            title: "Conceptposter Speelse blokkade",
             lens: "UX Design + User",
             state: "planned",
             stages: ["Make"],
-            duration: 4,
+            duration: 0,
             principle: "Restless Reinvention",
-            goal: "Meerdere MOBUS-richtingen genereren zonder direct één oplossing vast te zetten.",
-            why: "MOBUS moet vaste denkpatronen doorbreken. Daarom moest ook mijn conceptproces zelf niet te veilig of voorspelbaar worden. Ik gebruikte divergerende vragen om de grenzen van de concepten op te rekken.",
-            withWhom: "Individueel",
-            how: "Ik gebruikte divergent modifiers om conceptalternatieven te verbreden: Wat als de ruimte de blueprint saboteert? Wat als de ruimte actief tegenwerkt zodra mensen in routine vervallen? Wat als Seductive Interaction tot het uiterste wordt gepusht? Wat als er geen natuurlijk licht naar binnen valt? Wat als de MOBUS voor één persoon een cocon wordt die autonoom om je heen vormt?",
-            insight: "Kernresultaat: Concepten werden bewust breed verkend via extremen, sabotage en metaforen. Resultaat: De conceptstudie leverde richtingen op zoals speelse blokkade, cognitive coupe, controlled chaos, activation through environment, perspective shift, de mentale schakelaar, de springveer, spijolen maar dan anders en de mo-bubbel-bus.",
-            steering: "Consequentie voor proces: De divergentie maakte zichtbaar welke concepten vooral inspirerend waren en welke concepten ook logisch, toetsbaar en prototypbaar konden worden.",
-            evidence: "Brede set conceptalternatieven, conceptposters en eerste experience directions.",
+            goal: "Conceptposter Speelse blokkade",
+            artifactOnly: true,
+            artifactLabel: "Conceptposter: Speelse blokkade",
+            image: "images/concept_speelse_blokkade.jpg",
           },
           {
             id: "concept-act-3",
@@ -267,23 +490,6 @@ const seedPhases = [
             steering: "Consequentie voor proces: De concepten werden aangescherpt voordat ik ze aan bredere stakeholders voorlegde. Hierdoor werd de volgende playback gerichter en minder afhankelijk van mijn eigen uitleg.",
             evidence: "Feedback op conceptposters, verbeterpunten voor communicatie, structuur en conceptuitleg.",
           },
-          {
-            id: "concept-act-4",
-            title: "Conceptposters maken",
-            lens: "UX Design + User",
-            state: "planned",
-            stages: ["Make"],
-            duration: 4,
-            principle: "Restless Reinvention",
-            goal: "Abstracte conceptrichtingen tastbaar maken voor feedback.",
-            why: "MOBUS is een ruimtelijke en ervaringsgerichte case. Alleen tekst of losse ideeën waren niet genoeg om feedback op te halen. De concepten moesten zichtbaar en bespreekbaar worden.",
-            withWhom: "Individueel",
-            how: "Ik werkte verschillende conceptrichtingen uit als conceptposters. Per alternatief kon de context, key insight en relevante theorie verschillen, terwijl het overkoepelende doel gelijk bleef: mentale beweging activeren. Voorbeelden van conceptrichtingen: Speelse blokkade, Bouw eerst, praat later, Cognitive coupe, Controlled chaos, Activation through environment, Perspective shift, De mentale schakelaar, De springveer, Sjoelen maar dan anders, Mo-bubbel-bus.",
-            insight: "Kernresultaat: Losse ideeën werden bespreekbare conceptalternatieven.",
-            steering: "Consequentie voor proces: De posters maakten het mogelijk om niet alleen over ideeën te praten, maar concepten actief te vergelijken, bevragen en filteren.",
-            evidence: "Conceptposters, conceptnamen, conceptuitleg en eerste visuele richtingen.",
-            image: "images/conceptposters.png",
-          }
         ],
       },
       {
@@ -291,6 +497,76 @@ const seedPhases = [
         title: "Hill 2: Ruimte die meebeweegt",
         focus: "Who: Creatieve teams. What: Passen de ruimte frictieloos aan hun actuele doel aan. Wow: Zodat de omgeving hun werk altijd optimaal ondersteunt.",
         activities: [
+          {
+            id: "concept-act-1b",
+            title: "Conceptkader scherpstellen (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Observe"],
+            duration: 2,
+            principle: "Focus on User Outcomes",
+            goal: "Kaders bepalen voor een MOBUS-ruimte die meebeweegt met verschillende creatieve doelen.",
+            why: "We wilden onderzoeken hoe MOBUS breed inzetbaar kan zijn zonder dat de ruimte ingewikkeld of zwaar aanpasbaar wordt. De ruimte moet niet als extra taak voelen, maar direct helpen bij de activiteit.",
+            withWhom: "Binnen het ontwerpteam, op basis van de hill, literatuur over creative spaces en inzichten uit de UCDC en affinity mapping.",
+            how: "We hebben per conceptrichting doel, context, key insight en relevante theorie uitgewerkt om duidelijke ontwerpcriteria voor de conceptfase te bepalen.",
+            insight: "Modulariteit is alleen waardevol als aanpassen weinig moeite kost. Als de gebruiker te veel moet nadenken over de inrichting, wordt flexibiliteit juist een drempel.",
+            steering: "Deze kaders gebruiken we om te divergeren. De focus is niet om direct één perfect idee te bedenken, maar om een breed scala aan mogelijkheden te genereren en deze tastbaar te maken.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We onderzochten hoe MOBUS breed inzetbaar kan zijn zonder dat de ruimte ingewikkeld of zwaar aanpasbaar wordt.",
+              Reflect: "Modulariteit is alleen waardevol als aanpassen weinig moeite kost. Als de gebruiker te veel moet nadenken over de inrichting, wordt flexibiliteit juist een drempel.",
+              Make: "We maakten drie conceptkaders die richting geven aan de ideevorming in de conceptfase."
+            },
+            evidence: "Conceptkader scherpstellen (Conceptstudie).",
+          },
+          {
+            id: "concept-act-2b",
+            title: "Ideeen genereren (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Reflect"],
+            duration: 3,
+            principle: "Restless Reinvention",
+            goal: "De ruimte laten meebewegen met rust, focus en energie",
+            why: "We wilden onderzoeken hoe de MOBUS als “levende ruimte” kan aanvoelen zonder dat technologie dominant of gimmicky wordt. De ruimte moet gebruikers ondersteunen zonder hun creatieve proces te verstoren.",
+            withWhom: "Individueel, gebaseerd op de hill rond een breed inzetbare, meebewegende ruimte.",
+            how: "Divergent modifiers om extreme scenario’s te schetsen, zoals een zachte cocon, een ruimte die ademt, licht dat reageert op gedrag, geluid dat verandert door beweging en projecties die nieuwe associaties oproepen.",
+            insight: "Een meebewegende ruimte moet niet letterlijk de controle overnemen, maar subtiel de overgang ondersteunen tussen rust, focus en nieuwe ideeën.",
+            steering: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We onderzochten hoe de MOBUS als levende ruimte kan aanvoelen zonder dat technologie dominant of gimmicky wordt.",
+              Reflect: "Een meebewegende ruimte moet niet letterlijk de controle overnemen, maar subtiel de overgang ondersteunen tussen rust, focus en nieuwe ideeën.",
+              Make: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn."
+            },
+            evidence: "Ideeen genereren (Conceptstudie).",
+          },
+          {
+            id: "concept-artifact-ideeen-2",
+            title: "Ideeen genereren (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Restless Reinvention",
+            goal: "Ideeen genereren (conceptstudie).",
+            artifactOnly: true,
+            artifactLabel: "Ideeen genereren (conceptstudie).",
+            image: "images/concept/ideeen-genereren-conceptstudie-2.jpg",
+          },
+          {
+            id: "concept-artifact-poster-cognitieve-coupe",
+            title: "Conceptposter Cognitieve coupe",
+            lens: "UX Design + User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Restless Reinvention",
+            goal: "Conceptposter Cognitieve coupe",
+            artifactOnly: true,
+            artifactLabel: "Conceptposter: Cognitieve coupe",
+            image: "images/concept_cognitieve_coupe.jpg",
+          },
           {
             id: "concept-act-5",
             title: "Playback met conceptposters",
@@ -305,17 +581,88 @@ const seedPhases = [
             how: "Eerst lichtte ik de concepten kort toe. Daarna werden op post-its opmerkingen geschreven en vragen gesteld. Vervolgens ging ik gericht in gesprek met de deelnemers over de concepten.",
             insight: "Resultaat: De sessie maakte duidelijk dat de concepten inhoudelijk en technisch nog te abstract waren. Ook merkte ik dat ik te veel presenteerde en dat feedback via post-its niet voor iedereen goed werkte. Belangrijkste feedback: Activatie via prikkels werkt, maar moet goed gedoseerd worden. Er zijn sterke concepten, maar niet alles is even concreet of uitvoerbaar. MOBUS moet niet te veel ideeën tegelijk dragen. Maak het technisch en praktisch beter voorstelbaar. Denk scherper na over wat er fysiek gebouwd of getest kan worden.",
             steering: "Mijn eigen bijsturing: Ik besloot de concepten niet verder als brede posterreeks te blijven presenteren, maar terug te brengen naar minder richtingen die technisch, inhoudelijk en ruimtelijk beter toetsbaar zijn. Before: Een brede set conceptposters met veel verschillende richtingen. After: Terugbrengen naar twee concrete concepten en doorpakken naar een gerichte 1-op-1 met de projectmanager. Consequentie: De Concept-fase verschoof van breed verkennen naar gericht selecteren.",
-            shortSteeringTitle: "Conceptset naar\\\\ntwee concrete richtingen",
-            shortSteeringMeta: "Niveau: activiteit\\\\nAanleiding: complexiteit & haalbaarheid",
+            shortSteeringTitle: "Conceptset naar\ntwee concrete richtingen",
+            shortSteeringMeta: "Niveau: activiteit\nAanleiding: complexiteit & haalbaarheid",
             evidence: "Twee geselecteerde conceptrichtingen en feedbacknotities.",
           },
         ],
       },
       {
         id: "concept-hill-3",
-        title: "Hill 3: Autonomie zonder controleverlies",
-        focus: "Who: Samenwerkers. What: Krijgen een ordeelvrije en veilige context. Wow: Zodat ze zonder aarzeling durven experimenteren en creëren.",
-        activities: [],
+        title: "Hill 3: Modulaire creatieve werkplek",
+        focus: "Who: Studenten die een creatieve sessie uitvoeren. What: Gebruiken een modulaire werkplek die interactie uitlokt. Wow: Zodat creativiteit makkelijker op gang komt.",
+        activities: [
+          {
+            id: "concept-act-1c",
+            title: "Conceptkader scherpstellen (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Observe"],
+            duration: 2,
+            principle: "Focus on User Outcomes",
+            goal: "Kaders bepalen voor een MOBUS-context waarin gebruikers veilig durven samenwerken en experimenteren.",
+            why: "We wilden begrijpen waarom creatief gedrag in een formele setting ongemakkelijk kan voelen. Vooral bij groepssessies is niet alleen de ruimte belangrijk, maar ook de sociale norm die de ruimte oproept.",
+            withWhom: "Binnen het ontwerpteam, op basis van de gekozen hill, literatuurinzichten en eerder opgehaalde stakeholderinzichten.",
+            how: "We hebben per conceptrichting doel, context, key insight en relevante theorie uitgewerkt om duidelijke ontwerpcriteria voor de conceptfase te bepalen.",
+            insight: "Gebruikers durven pas te experimenteren als de omgeving duidelijk maakt dat creatief, speels of afwijkend gedrag normaal en veilig is.",
+            steering: "Deze kaders gebruiken we om te divergeren. De focus is niet om direct één perfect idee te bedenken, maar om een breed scala aan mogelijkheden te genereren en deze tastbaar te maken.",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We onderzochten waarom creatief gedrag in een formele setting ongemakkelijk kan voelen en welke sociale norm de ruimte moet oproepen.",
+              Reflect: "Gebruikers durven pas te experimenteren als de omgeving duidelijk maakt dat creatief, speels of afwijkend gedrag normaal en veilig is.",
+              Make: "We maakten drie conceptkaders die richting geven aan de ideevorming in de conceptfase."
+            },
+            evidence: "Conceptkader scherpstellen (Conceptstudie).",
+          },
+          {
+            id: "concept-act-2c",
+            title: "Ideeen genereren (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Reflect"],
+            duration: 3,
+            principle: "Restless Reinvention",
+            goal: "Creatieve werkvormen vertalen naar een modulaire werkplek",
+            why: "We wilden voorkomen dat de MOBUS alsnog een standaard vergaderruimte met losse meubels wordt. Daarom onderzochten we hoe modulariteit zelf onderdeel kan worden van de creatieve ervaring.",
+            withWhom: "Individueel, gebaseerd op de hill rond modulariteit en eerdere inzichten over flexibiliteit.",
+            how: "Divergent modifiers zoals weglaten, overdrijven en tot het uiterste pushen. Vragen als: wat als de ruimte eerst gebouwd moet worden, wat als de opstelling als Tetris werkt, of wat als gebruikers de indeling spelenderwijs moeten samenstellen?",
+            insight: "Modulariteit is pas waardevol als het aanpassen van de ruimte geen voorbereidingstaak is, maar de eerste creatieve handeling van de sessie wordt.",
+            steering: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn",
+            miniLoop: {
+              defaultStage: "Make",
+              Observe: "We onderzochten hoe modulariteit zelf onderdeel kan worden van de creatieve ervaring.",
+              Reflect: "Modulariteit is pas waardevol als het aanpassen van de ruimte geen voorbereidingstaak is, maar de eerste creatieve handeling van de sessie wordt.",
+              Make: "Sterkste ideeën uitwerken naar conceptposters voor die makkelijk feedback op kunnen halen en goed overdraagbaar zijn."
+            },
+            evidence: "Ideeen genereren (Conceptstudie).",
+          },
+          {
+            id: "concept-artifact-ideeen-3",
+            title: "Ideeen genereren (Conceptstudie)",
+            lens: "User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Restless Reinvention",
+            goal: "Ideeen genereren (conceptstudie).",
+            artifactOnly: true,
+            artifactLabel: "Ideeen genereren (conceptstudie).",
+            image: "images/concept/ideeen-genereren-conceptstudie-3.jpg",
+          },
+          {
+            id: "concept-artifact-poster-bouw-eerst",
+            title: "Conceptposter Bouw eerst, praat later",
+            lens: "UX Design + User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Restless Reinvention",
+            goal: "Conceptposter Bouw eerst, praat later",
+            artifactOnly: true,
+            artifactLabel: "Conceptposter: Bouw eerst, praat later",
+            image: "images/concept_bouw_eerst_praat_later.jpg",
+          },
+        ],
       },
     ],
   },
@@ -323,7 +670,7 @@ const seedPhases = [
     id: "structure",
     title: "Structure",
     subtitle: "Ordening, flow en systeemopbouw concreet maken.",
-    period: "13 apr ➔ 27 apr 2026",
+    period: "13 apr → 27 apr 2026",
     status: "Voltooid",
     focusLabel: "Structuurfocus",
     focusText: "In deze fase vertaalden we het gekozen concept naar een concreet systeem: flows, tokens, schermrollen en de logica achter MOBUS als interactieve ruimte.",
@@ -360,6 +707,19 @@ const seedPhases = [
             evidence: "Inventory van fysieke elementen, digitale content, systeemacties en feedbackmomenten.",
           },
           {
+            id: "structure-artifact-content-inventory",
+            title: "Content inventory",
+            lens: "UX Design + Technology",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: null,
+            goal: "Content inventory",
+            artifactOnly: true,
+            artifactLabel: "Content inventory",
+            image: "images/structure/content-inventory.jpg",
+          },
+          {
             id: "structure-act-2",
             title: "Ontologie en taxonomie afstemmen",
             lens: "Technology + UX Design",
@@ -390,6 +750,19 @@ const seedPhases = [
             insight: "Kernresultaat: De kerninteractie werd vertaald naar een testbare flow van input, schuiven, clusteren en beslissen. Kan ook geplaatst worden als artifact.",
             steering: "Consequentie voor proces: De flow maakte duidelijk welke interacties in de low-fi prototypetest moesten worden getest.",
             evidence: "User flow met gebruikersacties, systeemkeuzes, alternatieve flow en observatiepunten.",
+          },
+          {
+            id: "structure-artifact-user-flow",
+            title: "User flow",
+            lens: "User + UX Design",
+            state: "planned",
+            stages: ["Make"],
+            duration: 0,
+            principle: "Focus on User Outcomes",
+            goal: "User flow",
+            artifactOnly: true,
+            artifactLabel: "User flow",
+            image: "images/structure/user-flow.jpg",
           },
           {
             id: "structure-act-6",
@@ -444,7 +817,7 @@ const seedPhases = [
             withWhom: "Opdrachtgever + Ontwerpteam",
             how: "We evalueerden de resultaten en besloten de fysieke tokens digitaal te gaan ondersteunen/uitwerken.",
             insight: "Kernresultaat: Keuze voor digitale uitwerking van de tokens interactie.",
-            steering: "Bijsturing: Fysieke tokens ➔ digitale tokens.",
+            steering: "Bijsturing: Fysieke tokens → digitale tokens.",
             evidence: "Testresultaten evaluatie en bijgestuurde interactie-opzet.",
           }
         ],
@@ -455,21 +828,22 @@ const seedPhases = [
     id: "detail",
     title: "Detail",
     subtitle: "Afwerking, bewijsvoering en overdraagbaarheid aanscherpen.",
-    period: "4 mei ➔ 18 jun 2026",
+    period: "4 mei → 18 jun 2026",
     status: "Afronding",
     focusLabel: "Detailfocus",
     focusText: "In deze fase werkten we de MOBUS-flow uit tot een duidelijk prototype met micro-interacties, system states en schermrollen voor telefoon, tafel en wand.",
     playback: {
-      title: "Prototypeflow toetsen voor eindpresentatie",
-      goal: "Bepalen of de uitgewerkte MOBUS-flow duidelijk, rustig en presenteerbaar genoeg is.",
-      labelEvidence: "Te toetsen",
-      labelDecision: "Focus",
-      evidence: "Snappen gebruikers de rollen van telefoon, tafel en wand?",
-      decision: "Microcopy · system states · AI-nudge · schermrollen.",
-      steering: null,
-      fullEvidence: "Te toetsen: Snappen gebruikers de rollen van telefoon, tafel en wand?",
-      fullDecision: "Focus: Microcopy · system states · AI-nudge · schermrollen.",
-      fullSteering: null,
+      eyebrow: "Presentatie",
+      title: "Creatieve groeisessie presenteren en demonstreren aan belanghebbenden",
+      goal: "Creatieve groeisessie presenteren en demonstreren aan belanghebbenden",
+      labelEvidence: "Evaluatie",
+      labelDecision: "Besluit",
+      evidence: "De creatieve groeisessie werd positief ontvangen, maar de drukke hal zorgde voor afleiding en minder focus.",
+      decision: "De omgeving heeft veel invloed op de ervaring. Voor creativiteit is rust, aandacht en een passende sfeer nodig.",
+      steering: "Bij volgende demo's bewuster kiezen voor een rustige setting, zodat de MOBUS-ervaring beter overkomt.",
+      fullEvidence: "Evaluatie: De creatieve groeisessie werd positief ontvangen, maar de drukke hal zorgde voor afleiding en minder focus.",
+      fullDecision: "Besluit: De omgeving heeft veel invloed op de ervaring. Voor creativiteit is rust, aandacht en een passende sfeer nodig.",
+      fullSteering: "Bijsturing: Bij volgende demo's bewuster kiezen voor een rustige setting, zodat de MOBUS-ervaring beter overkomt.",
       fullConsequence: null,
     },
     hills: [
@@ -543,6 +917,68 @@ const seedPhases = [
             shortSteeringTitle: "Fysieke tokens\nterug als USP",
             shortSteeringMeta: "Niveau: concept\nAanleiding: expert review",
             evidence: "Feedback Bram, Hybride interactie-ontwerp."
+          },
+          {
+            id: "detail-act-10",
+            title: "Bijsturing",
+            lens: "Business",
+            state: "adjustment",
+            stages: ["Make"],
+            duration: 2,
+            principle: "Diverse Empowered Teams",
+            goal: "Raoul en Stijn namen samen meer verantwoordelijkheid voor de technische vertaling van het detailontwerp.",
+            why: "Tijdens het detailleren werd duidelijk dat de technische vertaling van het ontwerp scherper verdeeld moest worden om het prototype inhoudelijk en technisch geloofwaardig te maken.",
+            withWhom: "Raoul en Stijn.",
+            how: "We namen samen meer verantwoordelijkheid voor het vertalen van ontwerpkeuzes naar technische logica, states en prototypegedrag.",
+            insight: "Het detailontwerp werd sterker doordat ontwerpkeuzes directer gekoppeld werden aan technische haalbaarheid en concrete prototypewerking.",
+            steering: "Bijsturing: De technische vertaling van het detailontwerp werd explicieter belegd bij Raoul en Stijn.",
+            shortSteeringTitle: "Technische vertaling\nsamen opgepakt",
+            shortSteeringMeta: "Niveau: activiteit\nAanleiding: detailontwerp",
+            evidence: "Bijsturing in technische uitwerking van het detailontwerp.",
+            miniLoop: {
+              defaultStage: "Make",
+              Make: "Raoul en Stijn namen samen meer verantwoordelijkheid voor de technische vertaling van het detailontwerp."
+            }
+          },
+          {
+            id: "detail-act-11",
+            title: "Detailontwerp verder uitwerken",
+            lens: "UX Design + Technology",
+            state: "planned",
+            stages: ["Make"],
+            duration: 3,
+            principle: "Restless Reinvention",
+            goal: "Ontwerpkeuzes rond tokenbewerking, geluid en natuurthema concreter maken.",
+            why: "Uit de feedback op BC 7.2.2 bleek dat het detailontwerp nog sterker onderbouwd moest worden. Vooral bij het bewerken van tokens, de geluidsservaring en het natuurthema moest duidelijker worden welke keuzes zijn gemaakt en hoe deze bijdragen aan de MOBUS-ervaring.",
+            withWhom: "Individueel.",
+            how: "Door eerst de ontwerpstudie opnieuw te doen en uit te zoomen, kreeg ik een beter beeld van hoe de ervaring verbeterd en misschien wel in sommige opzichten veranderd moet worden.",
+            insight: "Het detailontwerp moet vooral beter laten zien waarom bepaalde interacties en zintuiglijke elementen waarde toevoegen aan de MOBUS. Tokenbewerking, geluid en natuur moeten samen een duidelijke creatieve ervaring vormen.",
+            steering: "De aangescherpte ontwerpkeuzes worden verwerkt in het prototype en gebruikt als onderbouwing voor BC 7.2.2, zodat zichtbaar wordt hoe het detailontwerp inhoudelijk is verbeterd.",
+            evidence: "Tokenbewerking, geluidservaring en natuurthema verder uitgewerkt in het detailontwerp.",
+            miniLoop: {
+              defaultStage: "Make",
+              Make: "Tokenbewerking, geluidservaring en natuurthema verder uitgewerkt in het detailontwerp."
+            }
+          },
+          {
+            id: "detail-act-12",
+            title: "Ontwerpstudie verbreden",
+            lens: "UX Design + User",
+            state: "planned",
+            stages: ["Make"],
+            duration: 3,
+            principle: "Restless Reinvention",
+            goal: "Ontwerpkeuzes sterker onderbouwen met theorie, alternatieven en zichtbare stappen van schets naar high fidelity.",
+            why: "Uit de feedback op BC 7.2.3 bleek dat de ontwerpstudie nog te weinig liet zien hoe ontwerpkeuzes tot stand zijn gekomen. Er moesten meer passende theorieen, meer divergente alternatieven en duidelijkere ontwerpstappen zichtbaar worden, zodat het eindontwerp beter te herleiden en sterker onderbouwd is.",
+            withWhom: "Individueel.",
+            how: "Ik heb de ontwerpstudie verdiept door extra theorie te koppelen aan ontwerpkeuzes, meer alternatieven te ontwerpen en de stappen tussen schetsen, mid-fi en high-fi zichtbaar te maken. Daarbij heb ik ook de keuzes rond het telefoonscherm uitgewerkt en het natuurthema sterker meegenomen om het ontwerp origineler en minder statisch te maken.",
+            insight: "In de ontwerpstudie moet ik niet alleen het eindontwerp tonen, maar vooral het denkproces ernaartoe. Door alternatieven, theorie en tussenstappen zichtbaar te maken, wordt duidelijk waarom bepaalde keuzes beter passen bij de MOBUS-ervaring.",
+            steering: "De aanvullende theorie, alternatieven en ontwerpstappen worden verwerkt in de ontwerpstudie, zodat BC 7.2.3 sterker aantoont hoe het ontwerp is onderzocht, vergeleken en onderbouwd.",
+            evidence: "Extra alternatieven, onderbouwing en iteratiestappen toegevoegd aan de ontwerpstudie.",
+            miniLoop: {
+              defaultStage: "Make",
+              Make: "Extra alternatieven, onderbouwing en iteratiestappen toegevoegd aan de ontwerpstudie."
+            }
           },
           {
             id: "detail-act-8",
@@ -627,7 +1063,7 @@ const seedPhases = [
             why: "De test liet zien dat het concept waardevol was, maar dat gebruikers nog te veel moesten raden. Omdat MOBUS juist rust moet brengen, moesten onduidelijke interacties worden opgelost.",
             withWhom: "User + UX/UI team",
             how: "Ik zette per verbeterpunt op een rij wat er misging en welke concrete verbetering nodig was. Daarna koppelde ik deze verbeteringen aan onderdelen van het prototype.",
-            insight: "De interface werd aangescherpt met microcopy, tooltips, previews en duidelijkere systeemfeedback. Voorbeelden van verbeteringen:\\\\n- Placeholdertekst toevoegen bij titel en beschrijving.\\\\n- Beschrijvingen tonen als previews, pop-ups of uitklapbare kaarten.\\\\n- Tokens laten functioneren als herkenbaar object in plaats van informatiekaart.\\\\n- Tooltips en korte labels toevoegen bij functies.\\\\n- Verwijderen visueel herkenbaar maken.\\\\n- Systeemacties en gebruikersacties visueel onderscheiden.\\\\n- AI-nudge gerichter inzetten bij vastlopen of onduidelijke clusters.\\\\n- Een aparte inspiratie-/strategieënlaag toevoegen.\\\\n- Telefoon een vaste plek geven in de flow.\\\\n- App, token en tafel sterker met elkaar verbinden.",
+            insight: "De interface werd aangescherpt met microcopy, tooltips, previews en duidelijkere systeemfeedback. Voorbeelden van verbeteringen:\n- Placeholdertekst toevoegen bij titel en beschrijving.\n- Beschrijvingen tonen als previews, pop-ups of uitklapbare kaarten.\n- Tokens laten functioneren als herkenbaar object in plaats van informatiekaart.\n- Tooltips en korte labels toevoegen bij functies.\n- Verwijderen visueel herkenbaar maken.\n- Systeemacties en gebruikersacties visueel onderscheiden.\n- AI-nudge gerichter inzetten bij vastlopen of onduidelijke clusters.\n- Een aparte inspiratie-/strategieënlaag toevoegen.\n- Telefoon een vaste plek geven in de flow.\n- App, token en tafel sterker met elkaar verbinden.",
             steering: "De verbeteringen vormen input voor de laatste detailiteratie van het prototype.",
             evidence: "Verbeterpuntenmatrix met probleem, oorzaak en concrete verbetering."
           }
@@ -643,7 +1079,7 @@ const seedPhases = [
   }
 ]
 
-const storageKey = "bc73-process-map-v24";
+const storageKey = "bc73-process-map-v26";
 let state = {
   activePhase: "strategy",
   activeLens: "All",
@@ -655,38 +1091,86 @@ let state = {
 const activityPositions = {
   // Strategy phase — positions locked to match approved layout (screenshot 2026-06-01)
   "strategy-act-1": {
-    "Observe": { top: "7%", left: "8%", tilt: "-1.5deg" }
+    "Reflect": { top: "48%", left: "54%", tilt: "-0.5deg" }
   },
   "strategy-act-2": {
-    "Reflect": { top: "10%", left: "45%", tilt: "2deg" }
+    "Reflect": { top: "43%", left: "36%", tilt: "-1deg" }
+  },
+  "strategy-act-8": {
+    "Reflect": { top: "28%", left: "47%", tilt: "0.6deg" }
+  },
+  "strategy-act-9": {
+    "Reflect": { top: "54%", left: "45%", tilt: "-0.4deg" }
   },
   "strategy-act-3": {
-    "Observe": { top: "52%", left: "8%", tilt: "-2deg" }
+    "Observe": { top: "36%", left: "16%", tilt: "-1deg" }
   },
   "strategy-act-4": {
-    "Observe": { top: "70%", left: "10%", tilt: "1deg" }
+    "Observe": { top: "68%", left: "23%", tilt: "0.5deg" }
   },
   "strategy-act-5": {
-    "Make": { top: "45%", left: "76%", tilt: "-1.2deg" }
+    "Reflect": { top: "66%", left: "52%", tilt: "-0.8deg" }
   },
   "strategy-act-6": {
-    "Reflect": { top: "60%", left: "42%", tilt: "1.8deg" }
+    "Observe": { top: "55%", left: "12%", tilt: "0.8deg" }
   },
   "strategy-act-7": {
-    "Observe": { top: "85%", left: "8%", tilt: "-2deg" }
+    "Observe": { top: "65%", left: "38%", tilt: "0.7deg" }
+  },
+  "strategy-artifact-product-definition": {
+    "Make": { top: "32%", left: "75%", tilt: "0.4deg" }
+  },
+  "strategy-artifact-ucdc": {
+    "Make": { top: "45%", left: "66%", tilt: "-0.6deg" }
+  },
+  "strategy-artifact-team-canvas": {
+    "Make": { top: "55%", left: "81%", tilt: "0.8deg" }
+  },
+  "strategy-artifact-empathy-maps": {
+    "Make": { top: "72%", left: "70%", tilt: "-0.5deg" }
+  },
+  "strategy-artifact-literatuurstudie": {
+    "Make": { top: "72%", left: "83%", tilt: "0.6deg" }
   },
   // Concept phase
-  "concept-act-1": {
-    "Reflect": { top: "24%", left: "42%", tilt: "-1.5deg" }
+  "concept-act-1a": {
+    "Observe": { top: "26%", left: "13%", tilt: "-1.5deg" }
   },
-  "concept-act-2": {
-    "Make": { top: "30%", left: "76%", tilt: "2deg" }
+  "concept-act-1b": {
+    "Observe": { top: "45%", left: "16%", tilt: "0.8deg" }
+  },
+  "concept-act-1c": {
+    "Observe": { top: "64%", left: "13%", tilt: "-0.8deg" }
+  },
+  "concept-act-2a": {
+    "Reflect": { top: "24%", left: "42%", tilt: "1.1deg" }
+  },
+  "concept-act-2b": {
+    "Reflect": { top: "42%", left: "51%", tilt: "-1deg" }
+  },
+  "concept-act-2c": {
+    "Reflect": { top: "60%", left: "42%", tilt: "0.8deg" }
+  },
+  "concept-artifact-ideeen-1": {
+    "Make": { top: "22%", left: "68%", tilt: "0.4deg" }
+  },
+  "concept-artifact-poster-speelse-blokkade": {
+    "Make": { top: "30%", left: "82%", tilt: "-0.6deg" }
+  },
+  "concept-artifact-ideeen-2": {
+    "Make": { top: "42%", left: "80%", tilt: "-0.8deg" }
+  },
+  "concept-artifact-poster-cognitieve-coupe": {
+    "Make": { top: "50%", left: "68%", tilt: "0.8deg" }
+  },
+  "concept-artifact-ideeen-3": {
+    "Make": { top: "62%", left: "68%", tilt: "0.7deg" }
+  },
+  "concept-artifact-poster-bouw-eerst": {
+    "Make": { top: "70%", left: "82%", tilt: "-0.7deg" }
   },
   "concept-act-3": {
-    "Reflect": { top: "46%", left: "45%", tilt: "1.2deg" }
-  },
-  "concept-act-4": {
-    "Make": { top: "60%", left: "78%", tilt: "-1.5deg" }
+    "Reflect": { top: "72%", left: "50%", tilt: "1.2deg" }
   },
   "concept-act-5": {
     "Reflect": { top: "68%", left: "42%", tilt: "-2deg" }
@@ -695,11 +1179,17 @@ const activityPositions = {
   "structure-act-1": {
     "Make": { top: "20%", left: "76%", tilt: "-2deg" }
   },
+  "structure-artifact-content-inventory": {
+    "Make": { top: "20%", left: "87%", tilt: "1deg" }
+  },
   "structure-act-2": {
     "Reflect": { top: "28%", left: "42%", tilt: "1.5deg" }
   },
   "structure-act-3": {
     "Make": { top: "35%", left: "70%", tilt: "-2deg" }
+  },
+  "structure-artifact-user-flow": {
+    "Make": { top: "40%", left: "84%", tilt: "-1deg" }
   },
 
   "structure-act-5": {
@@ -738,6 +1228,15 @@ const activityPositions = {
   },
   "detail-act-9": {
     "Reflect": { top: "80%", left: "45%", tilt: "1.5deg" }
+  },
+  "detail-act-10": {
+    "Make": { top: "61%", left: "88%", tilt: "-1deg" }
+  },
+  "detail-act-11": {
+    "Make": { top: "43%", left: "67%", tilt: "-1deg" }
+  },
+  "detail-act-12": {
+    "Make": { top: "43%", left: "88%", tilt: "1deg" }
   }
 };
 
@@ -776,6 +1275,44 @@ let touchStartX = 0;
 let touchStartY = 0;
 
 let rafPending = false;
+let connectionsRafPending = false;
+
+function scheduleDrawConnections() {
+  if (connectionsRafPending) return;
+  connectionsRafPending = true;
+  requestAnimationFrame(() => {
+    connectionsRafPending = false;
+    drawConnections();
+  });
+}
+
+// Performance optimizations for Zoom and Pan
+let boardCanvasRect = null;
+function updateCanvasRect() {
+  if (boardCanvas) {
+    boardCanvasRect = boardCanvas.getBoundingClientRect();
+  }
+}
+
+// Initial cache on load
+updateCanvasRect();
+if (boardCanvas) {
+  boardCanvas.addEventListener("mouseenter", updateCanvasRect);
+}
+
+// Interaction state management to toggle filters during drag/zoom/pan
+let interactionTimeout = null;
+function startInteracting() {
+  document.body.classList.add("is-interacting");
+  if (interactionTimeout) clearTimeout(interactionTimeout);
+}
+
+function stopInteracting(delay = 150) {
+  if (interactionTimeout) clearTimeout(interactionTimeout);
+  interactionTimeout = setTimeout(() => {
+    document.body.classList.remove("is-interacting");
+  }, delay);
+}
 
 function applyTransform() {
   if (!canvasContent) return;
@@ -783,11 +1320,17 @@ function applyTransform() {
     canvasContent.style.transform = "";
     return;
   }
-  canvasContent.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  canvasContent.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
   if (zoomLevelLabel) {
     zoomLevelLabel.textContent = `${Math.round(zoom * 100)}%`;
   }
 }
+
+// Throttled Wheel zoom variables
+let wheelAccumulatedDelta = 0;
+let wheelMouseX = 0;
+let wheelMouseY = 0;
+let wheelRafPending = false;
 
 // Wheel zoom
 if (boardCanvas) {
@@ -795,28 +1338,41 @@ if (boardCanvas) {
     if (window.innerWidth <= 1024) return;
     e.preventDefault();
     
-    const zoomIntensity = 0.08;
-    const rect = boardCanvas.getBoundingClientRect();
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
+    startInteracting();
     
-    const worldX = (mouseX - panX) / zoom;
-    const worldY = (mouseY - panY) / zoom;
+    wheelAccumulatedDelta += e.deltaY;
+    if (!boardCanvasRect) updateCanvasRect();
+    const rect = boardCanvasRect || boardCanvas.getBoundingClientRect();
+    wheelMouseX = e.clientX - rect.left;
+    wheelMouseY = e.clientY - rect.top;
     
-    let newZoom;
-    if (e.deltaY < 0) {
-      newZoom = zoom * (1 + zoomIntensity);
-    } else {
-      newZoom = zoom / (1 + zoomIntensity);
+    if (!wheelRafPending) {
+      wheelRafPending = true;
+      requestAnimationFrame(() => {
+        const zoomIntensity = 0.08;
+        const worldX = (wheelMouseX - panX) / zoom;
+        const worldY = (wheelMouseY - panY) / zoom;
+        
+        let newZoom;
+        if (wheelAccumulatedDelta < 0) {
+          newZoom = zoom * (1 + zoomIntensity);
+        } else {
+          newZoom = zoom / (1 + zoomIntensity);
+        }
+        
+        newZoom = Math.min(Math.max(newZoom, MIN_ZOOM), MAX_ZOOM);
+        
+        panX = wheelMouseX - worldX * newZoom;
+        panY = wheelMouseY - worldY * newZoom;
+        zoom = newZoom;
+        
+        applyTransform();
+        
+        wheelAccumulatedDelta = 0;
+        wheelRafPending = false;
+        stopInteracting(150);
+      });
     }
-    
-    newZoom = Math.min(Math.max(newZoom, MIN_ZOOM), MAX_ZOOM);
-    
-    panX = mouseX - worldX * newZoom;
-    panY = mouseY - worldY * newZoom;
-    zoom = newZoom;
-    
-    applyTransform();
   }, { passive: false });
 
   // Mouse pan
@@ -824,6 +1380,8 @@ if (boardCanvas) {
     if (window.innerWidth <= 1024) return;
     if (e.button !== 0) return; // Left click only
     if (e.target.closest("button, a, input, select, textarea, .activity-card")) return;
+    
+    startInteracting();
     
     isDragging = true;
     boardCanvas.classList.add("grabbing");
@@ -837,6 +1395,8 @@ if (boardCanvas) {
     if (window.innerWidth <= 1024) return;
     if (e.touches.length !== 1) return;
     if (e.target.closest("button, a, input, select, textarea, .activity-card")) return;
+    
+    startInteracting();
     
     isTouching = true;
     if (canvasContent) canvasContent.classList.add("panning");
@@ -861,6 +1421,7 @@ if (boardCanvas) {
   boardCanvas.addEventListener("touchend", () => {
     isTouching = false;
     if (canvasContent) canvasContent.classList.remove("panning");
+    stopInteracting(50);
   });
 }
 
@@ -887,17 +1448,23 @@ window.addEventListener("mouseup", () => {
     if (canvasContent) {
       canvasContent.classList.remove("panning");
     }
+    stopInteracting(50);
   }
 });
 
 window.addEventListener("resize", () => {
+  updateCanvasRect();
   resetToDefault();
   drawConnections();
 });
 
 function zoomAtCenter(factor) {
   if (window.innerWidth <= 1024 || !boardCanvas) return;
-  const rect = boardCanvas.getBoundingClientRect();
+  
+  startInteracting();
+  
+  if (!boardCanvasRect) updateCanvasRect();
+  const rect = boardCanvasRect || boardCanvas.getBoundingClientRect();
   const centerX = rect.width / 2;
   const centerY = rect.height / 2;
   
@@ -912,6 +1479,8 @@ function zoomAtCenter(factor) {
   zoom = newZoom;
   
   applyTransform();
+  
+  stopInteracting(200);
 }
 
 function resetToDefault() {
@@ -922,9 +1491,10 @@ function resetToDefault() {
     applyTransform();
     return;
   }
-  const rect = boardCanvas.getBoundingClientRect();
+  if (!boardCanvasRect) updateCanvasRect();
+  const rect = boardCanvasRect || boardCanvas.getBoundingClientRect();
   const canvasWidth = 2200;
-  const canvasHeight = 1600;
+  const canvasHeight = 2200;
   
   // Calculate zoom to fit canvas in viewport with some padding (50px)
   const padding = 50;
@@ -976,8 +1546,11 @@ function loadPhases() {
       if (phase.playback) {
         const seedPlayback = seedP?.playback;
         if (seedPlayback) {
+          phase.playback.eyebrow      = seedPlayback.eyebrow;
           phase.playback.title        = seedPlayback.title;
           phase.playback.goal         = seedPlayback.goal;
+          phase.playback.labelEvidence = seedPlayback.labelEvidence;
+          phase.playback.labelDecision = seedPlayback.labelDecision;
           phase.playback.evidence     = seedPlayback.evidence;
           phase.playback.decision     = seedPlayback.decision;
           phase.playback.steering     = seedPlayback.steering;
@@ -985,6 +1558,7 @@ function loadPhases() {
           phase.playback.fullDecision = seedPlayback.fullDecision;
           phase.playback.fullSteering = seedPlayback.fullSteering;
           phase.playback.fullConsequence = seedPlayback.fullConsequence ?? null;
+          phase.playback.image        = seedPlayback.image ?? null;
         }
       }
       if (phase.hills) {
@@ -1042,15 +1616,16 @@ function loadPhases() {
                   activity.duration = seedAct.duration;
                 }
                 activity.title = seedAct.title; // always sync case-specific method/title
-                activity.why = activity.why || seedAct.why;
-                activity.withWhom = activity.withWhom || seedAct.withWhom;
-                activity.how = activity.how || seedAct.how;
-                activity.insight = activity.insight || seedAct.insight;
+                activity.why = seedAct.why;
+                activity.withWhom = seedAct.withWhom;
+                activity.how = seedAct.how;
+                activity.insight = seedAct.insight;
                 activity.goal = seedAct.goal; // always sync the simplified goal statement
                 activity.steering = seedAct.steering; // sync steering
                 activity.shortSteering = seedAct.shortSteering; // sync shortSteering
                 activity.shortSteeringTitle = seedAct.shortSteeringTitle; // sync shortSteeringTitle
                 activity.shortSteeringMeta = seedAct.shortSteeringMeta; // sync shortSteeringMeta
+                activity.miniLoop = seedAct.miniLoop;
                 
                 // Sync new schema/fields from seed phases
                 activity.lens = seedAct.lens;
@@ -1058,6 +1633,9 @@ function loadPhases() {
                 activity.state = seedAct.state;
                 activity.principle = seedAct.principle;
                 activity.image = seedAct.image;
+                activity.images = seedAct.images;
+                activity.artifactOnly = seedAct.artifactOnly;
+                activity.artifactLabel = seedAct.artifactLabel;
               } else if (activity.duration === undefined) {
                 activity.duration = 3;
               }
@@ -1109,19 +1687,13 @@ function renderPhaseTabs() {
 }
 
 function renderFilters() {
-  lensFilters.innerHTML = "";
-  lenses.forEach((lens) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = `chip chip-${lensClass(lens)}${lens === state.activeLens ? " active" : ""}`;
-    button.textContent = lens;
-    button.addEventListener("click", () => {
-      state.activeLens = lens;
-      render();
-    });
-    lensFilters.append(button);
-  });
+  state.activeLens = "All";
 
+  if (lensFilters) {
+    lensFilters.innerHTML = "";
+  }
+
+  if (!stateFilters) return;
   stateFilters.innerHTML = "";
   processStates.forEach((processState) => {
     const button = document.createElement("button");
@@ -1155,6 +1727,7 @@ function renderHills() {
     const card = hillTemplate.content.firstElementChild.cloneNode(true);
     const flagColor = flagColors[idx % flagColors.length];
     
+    card.id = `hill-${hill.id}`;
     card.style.setProperty("--flag-color", flagColor);
     card.style.setProperty("--tilt", tilts[idx % tilts.length]);
     
@@ -1228,7 +1801,7 @@ function getPosition(activityId, stage, index) {
   return { top: "50%", left: "50%", tilt: "0deg" };
 }
 
-function bindCardDrag(card, activityId, stage) {
+function bindCardDrag(card, activityId, stage, onOpen) {
   let hasDragged = false;
   let dragStartX = 0;
   let dragStartY = 0;
@@ -1240,6 +1813,17 @@ function bindCardDrag(card, activityId, stage) {
       hasDragged = false;
       return;
     }
+    
+    if (document.body.classList.contains("edit-connections-mode")) {
+      handleConnectionCardClick(activityId, stage, card);
+      return;
+    }
+    
+    if (typeof onOpen === "function") {
+      onOpen();
+      return;
+    }
+
     openActivityModal(activityId, stage);
   });
 
@@ -1248,6 +1832,8 @@ function bindCardDrag(card, activityId, stage) {
     if (window.innerWidth <= 1024) return;
     if (e.button !== 0) return; // Left click only
     if (e.target.closest("button, a, input, select, textarea")) return;
+    
+    startInteracting();
     
     e.preventDefault();
     e.stopPropagation();
@@ -1281,7 +1867,7 @@ function bindCardDrag(card, activityId, stage) {
       
       card.style.left = `${boundedLeft}%`;
       card.style.top = `${boundedTop}%`;
-      drawConnections();
+      scheduleDrawConnections();
     }
     
     function onMouseUp() {
@@ -1312,6 +1898,7 @@ function bindCardDrag(card, activityId, stage) {
       }
       
       savePhases();
+      stopInteracting(50);
     }
     
     window.addEventListener("mousemove", onMouseMove);
@@ -1325,6 +1912,8 @@ function bindCardDrag(card, activityId, stage) {
     if (e.target.closest("button, a, input, select, textarea")) return;
     
     e.stopPropagation();
+    
+    startInteracting();
     
     const rect = card.getBoundingClientRect();
     const parentRect = canvasContent.getBoundingClientRect();
@@ -1357,7 +1946,7 @@ function bindCardDrag(card, activityId, stage) {
       
       card.style.left = `${boundedLeft}%`;
       card.style.top = `${boundedTop}%`;
-      drawConnections();
+      scheduleDrawConnections();
     }
     
     function onTouchEnd() {
@@ -1387,6 +1976,7 @@ function bindCardDrag(card, activityId, stage) {
       }
       
       savePhases();
+      stopInteracting(50);
     }
     
     window.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -1442,14 +2032,33 @@ function renderLoop() {
       const card = activityTemplate.content.firstElementChild.cloneNode(true);
       card.id = `card-${activity.id}-${stage}`;
       card.classList.add(`${activity.state}-card`);
+
+      if (activity.artifactOnly) {
+        card.classList.add("artifact-card");
+        card.innerHTML = `
+          <div class="artifact-image-frame">
+            <img src="${activity.image}" alt="${activity.artifactLabel || activity.title}" loading="lazy" decoding="async" />
+          </div>
+          <p class="artifact-label">${activity.artifactLabel || activity.title}</p>
+        `;
+
+        const pos = getPosition(activity.id, stage, idx);
+        card.style.top = pos.top;
+        if (pos.left) card.style.left = pos.left;
+        if (pos.right) card.style.right = pos.right;
+        card.style.setProperty("--tilt", pos.tilt);
+        bindCardDrag(card, activity.id, stage, () => openImageLightbox(activity.image, activity.artifactLabel || activity.title));
+        whiteboardActivities.append(card);
+        totalRendered++;
+        return;
+      }
       
       const showAdjustment = activity.state === "adjustment" && state.visibleStates.includes("adjustment");
-      if (activity.state === "adjustment") {
-        if (showAdjustment) {
-          card.classList.add("adjustment-card");
-        } else {
-          card.classList.remove("adjustment-card");
-        }
+      const isBijsturingCard = ["detail-act-10", "structure-act-7"].includes(activity.id);
+      if (activity.state === "adjustment" && isBijsturingCard) {
+        card.classList.add("adjustment-card");
+      } else {
+        card.classList.remove("adjustment-card");
       }
       
       // 1. Goal (Doel) is main text at the top
@@ -1536,16 +2145,39 @@ function renderLoop() {
       // 7. Image preview on the card itself
       const imagePreview = card.querySelector(".activity-image-preview");
       if (imagePreview) {
-        if (activity.image) {
+        if (activity.images && activity.images.length > 0) {
+          imagePreview.className = "activity-image-preview multi-preview";
+          imagePreview.style.display = "flex";
+          imagePreview.innerHTML = activity.images.map(imgSrc => 
+            `<div class="card-thumb">
+              <img src="${imgSrc}" loading="lazy" decoding="async" />
+             </div>`
+          ).join('');
+          
+          const thumbs = imagePreview.querySelectorAll(".card-thumb");
+          thumbs.forEach((thumb, idx) => {
+            thumb.onclick = (e) => {
+              e.stopPropagation();
+              let label = "Concept Poster";
+              const imgSrc = activity.images[idx];
+              if (imgSrc.includes("blokkade")) label = "Concept: De Speelse Blokkade";
+              else if (imgSrc.includes("coupe")) label = "Concept: De Cognitieve Coupé";
+              else if (imgSrc.includes("bouw")) label = "Concept: Bouw eerst, Praat later";
+              openImageLightbox(imgSrc, label);
+            };
+          });
+        } else if (activity.image) {
+          imagePreview.className = "activity-image-preview";
           imagePreview.style.display = "block";
-          const img = imagePreview.querySelector("img");
-          if (img) img.src = activity.image;
+          imagePreview.innerHTML = `<img src="${activity.image}" alt="Voorbeeld" loading="lazy" decoding="async" />`;
           imagePreview.onclick = (e) => {
             e.stopPropagation(); // prevent opening the main activity modal
             openImageLightbox(activity.image, activity.title);
           };
         } else {
+          imagePreview.className = "activity-image-preview";
           imagePreview.style.display = "none";
+          imagePreview.innerHTML = "";
           imagePreview.onclick = null;
         }
       }
@@ -1634,41 +2266,99 @@ function openActivityModal(activityId, stage) {
   modal.querySelector("#modalSectionSteering p").textContent = activity.steering || "Geen bijsturing bekend.";
   
   const steeringHeading = modal.querySelector("#modalSectionSteering h2");
-  if (activity.state === "adjustment") {
-    if (steeringHeading) steeringHeading.textContent = "Waarom bijgestuurd?";
-  } else {
-    if (steeringHeading) steeringHeading.textContent = "Ontwerpbesluit / Vervolgstap";
-  }
+  if (steeringHeading) steeringHeading.textContent = "Vervolgstap";
   
-  // Evidence
-  const evidenceSec = modal.querySelector("#modalSectionEvidence");
-  const filenameSpan = modal.querySelector("#modalEvidenceFilename");
-  const modalImgPreview = modal.querySelector(".modal-image-preview");
-  
-  if (activity.evidence && activity.evidence !== "Placeholder canvas, notities of bronverwijzing." && !activity.evidence.includes("Placeholder")) {
-    evidenceSec.style.display = "block";
-    filenameSpan.textContent = activity.evidence;
-  } else {
-    evidenceSec.style.display = "block";
-    filenameSpan.textContent = "Geen bewijslast geüpload.";
+  // Evidence/output is intentionally hidden in all expanded activity modals.
+  const modalGallery = modal.querySelector(".modal-image-gallery");
+  if (modalGallery) {
+    modalGallery.remove();
   }
 
-  if (modalImgPreview) {
-    if (activity.image) {
-      modalImgPreview.style.display = "block";
-      const img = modalImgPreview.querySelector("img");
-      if (img) img.src = activity.image;
-      modalImgPreview.onclick = () => {
-        openImageLightbox(activity.image, activity.title);
-      };
-    } else {
-      modalImgPreview.style.display = "none";
-      modalImgPreview.onclick = null;
-    }
-  }
+  renderActivityMiniLoop(modal, activity, stage);
   
   modal.classList.add("active");
   modal.setAttribute("aria-hidden", "false");
+  scheduleMiniLoopConnectorSync(modal);
+}
+
+function miniLoopEntriesForActivity(activity) {
+  const fallback = {
+    Observe: activity.why || activity.relevance || "Geen details beschikbaar.",
+    Reflect: activity.insight || "Geen reflectie vastgelegd.",
+    Make: activity.steering || "Geen vervolgstap vastgelegd.",
+  };
+
+  const custom = activity.miniLoop || {};
+  return {
+    defaultStage: custom.defaultStage || null,
+    phases: {
+      Observe: custom.Observe || fallback.Observe,
+      Reflect: custom.Reflect || fallback.Reflect,
+      Make: custom.Make || fallback.Make,
+    },
+  };
+}
+
+function renderActivityMiniLoop(modal, activity, stage) {
+  const miniLoop = modal.querySelector("#modalMiniLoop");
+  if (!miniLoop) return;
+
+  const entries = miniLoopEntriesForActivity(activity);
+  const titleEl = miniLoop.querySelector("#miniLoopDetailTitle");
+  const textEl = miniLoop.querySelector("#miniLoopDetailText");
+  const radios = Array.from(miniLoop.querySelectorAll('input[name="activityMiniLoopPhase"]'));
+  const defaultStage = entries.defaultStage || (entries.phases[stage] ? stage : "Observe");
+
+  function activePhaseValue() {
+    return radios.find((radio) => radio.checked)?.value || defaultStage;
+  }
+
+  function updateConnectorPosition(activePhase) {
+    const activeRadio = radios.find((radio) => radio.value === activePhase);
+    const radioDot = activeRadio?.parentElement?.querySelector("i");
+    if (!radioDot) {
+      miniLoop.style.setProperty("--mini-loop-connector-left", "50%");
+      return;
+    }
+
+    const miniRect = miniLoop.getBoundingClientRect();
+    const miniStyles = getComputedStyle(miniLoop);
+    const dotRect = radioDot.getBoundingClientRect();
+    const dotCenter = dotRect.left + dotRect.width / 2 - miniRect.left - (parseFloat(miniStyles.paddingLeft) || 0);
+    miniLoop.style.setProperty("--mini-loop-connector-left", `${dotCenter}px`);
+  }
+
+  function setPhase(phase) {
+    const activePhase = entries.phases[phase] ? phase : "Observe";
+    if (titleEl) titleEl.textContent = activePhase;
+    if (textEl) textEl.textContent = entries.phases[activePhase] || "";
+    radios.forEach((radio) => {
+      radio.checked = radio.value === activePhase;
+    });
+    updateConnectorPosition(activePhase);
+  }
+
+  radios.forEach((radio) => {
+    radio.onchange = () => setPhase(radio.value);
+  });
+
+  setPhase(defaultStage);
+  modal.syncMiniLoopConnector = () => updateConnectorPosition(activePhaseValue());
+}
+
+function scheduleMiniLoopConnectorSync(modal) {
+  if (typeof modal.syncMiniLoopConnector !== "function") return;
+
+  const sync = () => modal.syncMiniLoopConnector();
+  sync();
+  requestAnimationFrame(sync);
+  requestAnimationFrame(() => requestAnimationFrame(sync));
+  window.setTimeout(sync, 150);
+  window.setTimeout(sync, 500);
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(sync).catch(() => {});
+  }
 }
 
 function closeActivityModal() {
@@ -1711,6 +2401,28 @@ function openPlaybackModal() {
     consequenceSec.querySelector("p").textContent = phase.playback.fullConsequence;
   } else {
     consequenceSec.style.display = "none";
+  }
+  
+  // Remove existing image in playback modal if any
+  let modalImg = modal.querySelector(".playback-modal-image-container");
+  if (modalImg) modalImg.remove();
+  
+  if (phase.playback.image) {
+    const imgSec = document.createElement("section");
+    imgSec.className = "modal-section-full playback-modal-image-container";
+    imgSec.innerHTML = `
+      <h2>Gekozen Concept</h2>
+      <div style="border: 2.5px solid var(--ink); border-radius: 4px; overflow: hidden; cursor: pointer; max-height: 250px; max-width: 400px; background: white; box-shadow: 4px 4px 0 rgba(17, 17, 15, 0.15); margin-top: 10px; transition: transform 0.2s;">
+        <img src="${phase.playback.image}" alt="Concept visualisering" loading="lazy" decoding="async" style="width: 100%; display: block; object-fit: contain;" />
+      </div>
+    `;
+    const innerContainer = imgSec.querySelector("div");
+    innerContainer.onmouseenter = () => { innerContainer.style.transform = "scale(1.02)"; };
+    innerContainer.onmouseleave = () => { innerContainer.style.transform = "none"; };
+    innerContainer.onclick = () => {
+      openImageLightbox(phase.playback.image, "Concept: De Denk-Doe Bus");
+    };
+    modal.querySelector(".modal-body-grid").appendChild(imgSec);
   }
   
   modal.classList.add("active");
@@ -1774,9 +2486,22 @@ if (imageLightboxModal) {
 
 
 window.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, textarea, select, [contenteditable='true']")) return;
+
   if (e.key === "Escape") {
     closeActivityModal();
     closePlaybackModal();
+  }
+
+  if (e.key === "+" || e.key === "=") {
+    e.preventDefault();
+    zoomAtCenter(1.2);
+  } else if (e.key === "-") {
+    e.preventDefault();
+    zoomAtCenter(1 / 1.2);
+  } else if (e.key === "0") {
+    e.preventDefault();
+    resetToDefault();
   }
 });
 
@@ -1797,6 +2522,9 @@ function renderPlayback() {
   playbackCardContainer.innerHTML = "";
   
   const card = playbackTemplate.content.firstElementChild.cloneNode(true);
+  card.id = "playback-card";
+  const eyebrow = card.querySelector(".playback-eyebrow");
+  if (eyebrow) eyebrow.textContent = phase.playback.eyebrow || "Playback";
   
   if (phase.playback.goal) {
     card.querySelector("h2").textContent = phase.playback.goal;
@@ -1827,6 +2555,39 @@ function renderPlayback() {
   card.addEventListener("click", openPlaybackModal);
   
   playbackCardContainer.append(card);
+  
+  if (phase.playback.image) {
+    const imgWrapper = document.createElement("div");
+    imgWrapper.className = "playback-image-preview";
+    imgWrapper.style.marginTop = "20px";
+    imgWrapper.style.border = "3px solid var(--ink)";
+    imgWrapper.style.borderRadius = "4px";
+    imgWrapper.style.overflow = "hidden";
+    imgWrapper.style.background = "white";
+    imgWrapper.style.cursor = "pointer";
+    imgWrapper.style.boxShadow = "6px 6px 0 rgba(17, 17, 15, 0.15)";
+    imgWrapper.style.transform = "rotate(-0.3deg)";
+    imgWrapper.style.transition = "transform 0.2s, box-shadow 0.2s";
+    
+    imgWrapper.innerHTML = `
+      <img src="${phase.playback.image}" alt="Playback visualisering" loading="lazy" decoding="async" style="width: 100%; display: block; object-fit: contain; max-height: 380px;" />
+    `;
+    
+    imgWrapper.onmouseenter = () => {
+      imgWrapper.style.transform = "translateY(-3px) scale(1.01) rotate(0deg)";
+      imgWrapper.style.boxShadow = "8px 8px 0 rgba(17, 17, 15, 0.18)";
+    };
+    imgWrapper.onmouseleave = () => {
+      imgWrapper.style.transform = "rotate(-0.3deg)";
+      imgWrapper.style.boxShadow = "6px 6px 0 rgba(17, 17, 15, 0.15)";
+    };
+    
+    imgWrapper.onclick = () => {
+      openImageLightbox(phase.playback.image, "Concept: De Denk-Doe Bus");
+    };
+    
+    playbackCardContainer.append(imgWrapper);
+  }
 }
 
 function renderTimeBudget() {
@@ -1877,6 +2638,8 @@ function renderTimeBudget() {
 function resetDemo() {
   state.phases = structuredClone(seedPhases);
   savePhases();
+  activityConnections = structuredClone(defaultActivityConnections);
+  saveConnections();
   resetToDefault();
   render();
 }
@@ -1920,18 +2683,80 @@ function drawConnections() {
   if (!svg) return;
   
   // Clear previous paths
-  const paths = svg.querySelectorAll("path.connection-line, path.connection-line-bg");
+  const paths = svg.querySelectorAll("path.connection-line");
   paths.forEach(p => p.remove());
   
   // Clear connected class on cards
-  document.querySelectorAll(".activity-card").forEach(c => c.classList.remove("connected"));
+  const cards = Array.from(document.querySelectorAll(".activity-card"));
+  cards.forEach(c => c.classList.remove("connected"));
   
   // Do not draw lines on mobile stacked layout
   if (window.innerWidth <= 1024) return;
   
   const currentPhaseId = state.activePhase;
   const connections = activityConnections[currentPhaseId] || [];
+  if (!connections.length || !canvasContent) return;
+
   const parentRect = canvasContent.getBoundingClientRect();
+  const cardRects = new Map();
+
+  function endpointDomId(endpoint) {
+    if (endpoint.type === "hill") return `hill-${endpoint.id}`;
+    if (endpoint.type === "playback") return "playback-card";
+    return `card-${endpoint.id}-${endpoint.stage}`;
+  }
+
+  function readCard(id) {
+    if (cardRects.has(id)) return cardRects.get(id);
+
+    const el = document.getElementById(id);
+    if (!el || el.style.display === "none") {
+      cardRects.set(id, null);
+      return null;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const value = rect.width > 0 && rect.height > 0
+      ? {
+          el,
+          rect,
+          centerX: rect.left + rect.width / 2,
+        }
+      : null;
+    cardRects.set(id, value);
+    return value;
+  }
+
+  const visibleConnections = connections
+    .map((conn) => {
+      const fromId = endpointDomId(conn.from);
+      const toId = endpointDomId(conn.to);
+      const from = readCard(fromId);
+      const to = readCard(toId);
+
+      if (!from || !to) return null;
+
+      const isForward = to.centerX >= from.centerX;
+      const sourceSide = conn.from.type === "hill" ? "bottom" : (isForward ? "right" : "left");
+      let targetSide = conn.from.type === "hill" ? "top" : (isForward ? "left" : "right");
+      if (conn.to.type === "playback" && from.rect.bottom < to.rect.top) {
+        targetSide = "top";
+      }
+
+      return {
+        conn,
+        fromId,
+        toId,
+        fromEl: from.el,
+        toEl: to.el,
+        rectFrom: from.rect,
+        rectTo: to.rect,
+        isForward,
+        sourceSide,
+        targetSide,
+      };
+    })
+    .filter(Boolean);
   
   // Pre-calculate all connection contact points per card side to avoid overlapping arrowheads/lines
   const sideMap = {};
@@ -1944,57 +2769,14 @@ function drawConnections() {
     }
   }
   
-  connections.forEach((conn) => {
-    const fromId = `card-${conn.from.id}-${conn.from.stage}`;
-    const toId = `card-${conn.to.id}-${conn.to.stage}`;
-    const fromEl = document.getElementById(fromId);
-    const toEl = document.getElementById(toId);
-    if (!fromEl || !toEl) return;
-    
-    if (fromEl.style.display === "none" || toEl.style.display === "none" || 
-        fromEl.getBoundingClientRect().width === 0 || toEl.getBoundingClientRect().width === 0) {
-      return;
-    }
-    
-    const rectFrom = fromEl.getBoundingClientRect();
-    const rectTo = toEl.getBoundingClientRect();
-    const fromCenterX = rectFrom.left + rectFrom.width / 2;
-    const toCenterX = rectTo.left + rectTo.width / 2;
-    
-    const isForward = toCenterX >= fromCenterX;
-    const sourceSide = isForward ? "right" : "left";
-    const targetSide = isForward ? "left" : "right";
-    
+  visibleConnections.forEach(({ conn, fromId, toId, sourceSide, targetSide }) => {
     addContact(`${fromId}-${sourceSide}`, conn);
     addContact(`${toId}-${targetSide}`, conn);
   });
 
-  connections.forEach((conn) => {
-    const fromId = `card-${conn.from.id}-${conn.from.stage}`;
-    const toId = `card-${conn.to.id}-${conn.to.stage}`;
-    
-    const fromEl = document.getElementById(fromId);
-    const toEl = document.getElementById(toId);
-    
-    if (!fromEl || !toEl) return;
-    
-    // Check if both elements are visible
-    if (fromEl.style.display === "none" || toEl.style.display === "none" || 
-        fromEl.getBoundingClientRect().width === 0 || toEl.getBoundingClientRect().width === 0) {
-      return;
-    }
-    
-    const rectFrom = fromEl.getBoundingClientRect();
-    const rectTo = toEl.getBoundingClientRect();
-    
-    // Determine direction based on card centers
-    const fromCenterX = rectFrom.left + rectFrom.width / 2;
-    const toCenterX = rectTo.left + rectTo.width / 2;
-    
-    const isForward = toCenterX >= fromCenterX;
-    const sourceSide = isForward ? "right" : "left";
-    const targetSide = isForward ? "left" : "right";
-    
+  const fragment = document.createDocumentFragment();
+
+  visibleConnections.forEach(({ conn, fromId, toId, fromEl, toEl, rectFrom, rectTo, isForward, sourceSide, targetSide }) => {
     const sourceKey = `${fromId}-${sourceSide}`;
     const sourceConns = sideMap[sourceKey] || [];
     const sourceIndex = sourceConns.indexOf(conn);
@@ -2005,80 +2787,66 @@ function drawConnections() {
     const targetIndex = targetConns.indexOf(conn);
     const totalTargetConns = targetConns.length;
     
-    let fromX, fromY, toX, toY;
-    let cp1x, cp1y, cp2x, cp2y;
-    
-    if (isForward) {
-      // Forward connection (left to right): connect right side of source to left side of target
-      fromX = (rectFrom.left - parentRect.left + rectFrom.width) / zoom;
-      
-      if (totalSourceConns <= 1) {
-        fromY = (rectFrom.top - parentRect.top + rectFrom.height / 2) / zoom;
-      } else {
-        const step = rectFrom.height / (totalSourceConns + 1);
-        fromY = (rectFrom.top - parentRect.top + step * (sourceIndex + 1)) / zoom;
+    function pointForSide(rect, side, index, total) {
+      const horizontalStep = rect.width / (total + 1);
+      const verticalStep = rect.height / (total + 1);
+      const horizontalOffset = total <= 1 ? rect.width / 2 : horizontalStep * (index + 1);
+      const verticalOffset = total <= 1 ? rect.height / 2 : verticalStep * (index + 1);
+
+      if (side === "left") {
+        return {
+          x: (rect.left - parentRect.left) / zoom,
+          y: (rect.top - parentRect.top + verticalOffset) / zoom,
+        };
       }
-      
-      toX = (rectTo.left - parentRect.left) / zoom;
-      
-      if (totalTargetConns <= 1) {
-        toY = (rectTo.top - parentRect.top + rectTo.height / 2) / zoom;
-      } else {
-        const step = rectTo.height / (totalTargetConns + 1);
-        toY = (rectTo.top - parentRect.top + step * (targetIndex + 1)) / zoom;
+
+      if (side === "right") {
+        return {
+          x: (rect.left - parentRect.left + rect.width) / zoom,
+          y: (rect.top - parentRect.top + verticalOffset) / zoom,
+        };
       }
-      
-      const dx = toX - fromX;
-      const absDx = Math.abs(dx);
-      const controlOffset = Math.max(30, Math.min(120, absDx * 0.4));
-      cp1x = fromX + controlOffset;
-      cp1y = fromY;
-      cp2x = toX - controlOffset;
-      cp2y = toY;
-    } else {
-      // Backward connection (right to left): connect left side of source to right side of target
-      fromX = (rectFrom.left - parentRect.left) / zoom;
-      
-      if (totalSourceConns <= 1) {
-        fromY = (rectFrom.top - parentRect.top + rectFrom.height / 2) / zoom;
-      } else {
-        const step = rectFrom.height / (totalSourceConns + 1);
-        fromY = (rectFrom.top - parentRect.top + step * (sourceIndex + 1)) / zoom;
+
+      if (side === "top") {
+        return {
+          x: (rect.left - parentRect.left + horizontalOffset) / zoom,
+          y: (rect.top - parentRect.top) / zoom,
+        };
       }
-      
-      toX = (rectTo.left - parentRect.left + rectTo.width) / zoom;
-      
-      if (totalTargetConns <= 1) {
-        toY = (rectTo.top - parentRect.top + rectTo.height / 2) / zoom;
-      } else {
-        const step = rectTo.height / (totalTargetConns + 1);
-        toY = (rectTo.top - parentRect.top + step * (targetIndex + 1)) / zoom;
-      }
-      
-      const dx = fromX - toX;
-      const absDx = Math.abs(dx);
-      const controlOffset = Math.max(30, Math.min(120, absDx * 0.4));
-      cp1x = fromX - controlOffset;
-      cp1y = fromY;
-      cp2x = toX + controlOffset;
-      cp2y = toY;
+
+      return {
+        x: (rect.left - parentRect.left + horizontalOffset) / zoom,
+        y: (rect.top - parentRect.top + rect.height) / zoom,
+      };
     }
+
+    function controlPoint(point, side, distance) {
+      const offset = Math.max(35, Math.min(130, distance * 0.35));
+      if (side === "left") return { x: point.x - offset, y: point.y };
+      if (side === "right") return { x: point.x + offset, y: point.y };
+      if (side === "top") return { x: point.x, y: point.y - offset };
+      return { x: point.x, y: point.y + offset };
+    }
+
+    const fromPoint = pointForSide(rectFrom, sourceSide, sourceIndex, totalSourceConns);
+    const toPoint = pointForSide(rectTo, targetSide, targetIndex, totalTargetConns);
+    const distance = Math.hypot(toPoint.x - fromPoint.x, toPoint.y - fromPoint.y);
+    const fromControl = controlPoint(fromPoint, sourceSide, distance);
+    const toControl = controlPoint(toPoint, targetSide, distance);
+    const fromX = fromPoint.x;
+    const fromY = fromPoint.y;
+    const toX = toPoint.x;
+    const toY = toPoint.y;
+    const cp1x = fromControl.x;
+    const cp1y = fromControl.y;
+    const cp2x = toControl.x;
+    const cp2y = toControl.y;
     
     // Add visual connected class to trigger node boxes opacity
     fromEl.classList.add("connected");
     toEl.classList.add("connected");
     
     const d = `M ${fromX} ${fromY} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${toX} ${toY}`;
-    
-    // Create background path (mask/halo matching phase background)
-    const pathBg = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    pathBg.classList.add("connection-line-bg");
-    pathBg.setAttribute("d", d);
-    pathBg.setAttribute("fill", "none");
-    pathBg.setAttribute("stroke", "var(--phase-bg, var(--phase-strategy))");
-    pathBg.setAttribute("stroke-width", "8");
-    pathBg.setAttribute("filter", "url(#sketchy-filter)");
-    svg.appendChild(pathBg);
     
     // Create foreground path (dashed line)
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -2088,11 +2856,106 @@ function drawConnections() {
     path.setAttribute("stroke", "var(--ink)");
     path.setAttribute("stroke-width", "3");
     path.setAttribute("marker-end", "url(#arrow)");
-    path.setAttribute("filter", "url(#sketchy-filter)");
+    path.setAttribute("filter", "url(#sketchy-filter-large)");
     path.setAttribute("stroke-dasharray", "8, 6");
     
-    svg.appendChild(path);
+    fragment.appendChild(path);
   });
+
+  svg.appendChild(fragment);
 }
 
 // Connections redrawn via unified resize listener
+
+let selectedSourceCard = null;
+
+function handleConnectionCardClick(id, stage, cardEl) {
+  if (!selectedSourceCard) {
+    selectedSourceCard = { id, stage, el: cardEl };
+    cardEl.classList.add("connection-source-selected");
+  } else {
+    if (selectedSourceCard.id === id && selectedSourceCard.stage === stage) {
+      // Clicked same card -> deselect
+      cardEl.classList.remove("connection-source-selected");
+      selectedSourceCard = null;
+    } else {
+      // Clicked different card -> toggle connection
+      toggleConnection(selectedSourceCard, { id, stage });
+      selectedSourceCard.el.classList.remove("connection-source-selected");
+      selectedSourceCard = null;
+    }
+  }
+}
+
+function toggleConnection(from, to) {
+  const currentPhaseId = state.activePhase;
+  if (!activityConnections[currentPhaseId]) {
+    activityConnections[currentPhaseId] = [];
+  }
+  const list = activityConnections[currentPhaseId];
+  
+  // Find if there is already a connection in either direction
+  const existingIndex = list.findIndex(c => 
+    (c.from.id === from.id && c.from.stage === from.stage && c.to.id === to.id && c.to.stage === to.stage)
+  );
+  
+  const oppositeIndex = list.findIndex(c =>
+    (c.from.id === to.id && c.from.stage === to.stage && c.to.id === from.id && c.to.stage === from.stage)
+  );
+
+  if (existingIndex !== -1) {
+    // Remove existing forward connection
+    list.splice(existingIndex, 1);
+  } else if (oppositeIndex !== -1) {
+    // Remove existing opposite connection
+    list.splice(oppositeIndex, 1);
+  } else {
+    // Add new connection from -> to
+    list.push({
+      from: { id: from.id, stage: from.stage },
+      to: { id: to.id, stage: to.stage }
+    });
+  }
+  
+  saveConnections();
+  drawConnections();
+}
+
+// Setup floating toolbar connection editing buttons
+const btnEditConnections = document.querySelector("#btnEditConnections");
+const btnResetConnections = document.querySelector("#btnResetConnections");
+
+if (btnEditConnections) {
+  btnEditConnections.addEventListener("click", () => {
+    const isActive = document.body.classList.toggle("edit-connections-mode");
+    btnEditConnections.classList.toggle("active", isActive);
+    
+    if (btnResetConnections) {
+      btnResetConnections.style.display = isActive ? "block" : "none";
+    }
+    
+    // Clear selection if switching off
+    if (!isActive && selectedSourceCard) {
+      selectedSourceCard.el.classList.remove("connection-source-selected");
+      selectedSourceCard = null;
+    }
+  });
+}
+
+if (btnResetConnections) {
+  btnResetConnections.addEventListener("click", () => {
+    if (confirm("Weet je zeker dat je alle verbindingen voor deze fase wilt herstellen naar de standaardwaarden?")) {
+      const currentPhaseId = state.activePhase;
+      activityConnections[currentPhaseId] = structuredClone(defaultActivityConnections[currentPhaseId] || []);
+      saveConnections();
+      drawConnections();
+      
+      // Clear selection
+      if (selectedSourceCard) {
+        selectedSourceCard.el.classList.remove("connection-source-selected");
+        selectedSourceCard = null;
+      }
+    }
+  });
+}
+

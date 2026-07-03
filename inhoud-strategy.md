@@ -16,9 +16,9 @@ POST IT 1
 Preview:
 
 Titel:
-Team Canvas invullen
+Team Canvas
 Doel:
-Bepalen hoe we als team de MOBUS-case organiseren, zodat we doelgericht kunnen onderzoeken hoe de bus een creatieve ruimte wordt die gebruikers uit automatische denkpatronen haalt.
+Teamrollen organiseren rond MOBUS als creatieve ruimte
 Perspectief:
 Process / Teamorganisatie
 Hill:
@@ -26,33 +26,64 @@ Nieuw perspectief
 Principe:
 Diverse Empowered Teams
 Kernresultaat:
-Rollen, afspraken en gezamenlijke purpose: structuurgerichte professionals fysiek en mentaal in beweging brengen.
+Dit is vooral het eerste moment waar we met het team op een lijn kwamen over de purpose binnen onze casus. “Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.”
 
 Uitklapcontent:
 Datum:
 23 februari 2026
 Met wie:
-Intern team + Tugba als team captain/docent.
+Intern team + Tugba als team captain
 Waarom casusspecifiek:
-MOBUS vraagt om samenwerking tussen ruimte, interactie, onderzoek, technologie en creativiteit. Daarom moest eerst duidelijk worden hoe het team samenwerkt, wie welke rol pakt en hoe beslissingen worden genomen.
+Een groot ingewikkeld project vraagt om efficiente samenwerking. Daarom moest eerst duidelijk worden hoe het team samenwerkt, wie welke rol pakt en hoe beslissingen worden genomen.
 Hoe uitgevoerd:
-We hebben het Team Canvas ingevuld om rollen, afspraken, risico’s, waarden en samenwerking expliciet te maken.
+We hebben het team canvas template ingevuld. We zijn begonnen vanuit de purpose, en hebben vervolgens rolverdeling, common goals, personal goals, values, needs, rules. strengths en weaknesses ingevuld.
 Output:
-Team Canvas, teamrollen, afspraken, risico’s en eerste purpose.
+Het ingevulde team canvas.
 Resultaat:
-De gezamenlijke purpose werd: “Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.”
+Dit is vooral het eerste moment waar we met het team op een lijn kwamen over de purpose binnen onze casus. “Wij willen structuurgerichte professionals fysiek en mentaal in beweging brengen, zodat zij hun dagelijkse automatische piloot kunnen uitschakelen en tot fundamenteel nieuwe perspectieven komen.”
 Consequentie voor proces:
-Deze purpose werd de eerste richtinggevende basis voor de Strategy-fase. Hierdoor konden latere activiteiten worden gekoppeld aan mentale beweging in plaats van alleen aan de bus als fysieke ruimte.
+Het als team bepalen van de purpose heeft geholpen om de thema’s van onze individuele literatuurstudies te bepalen. Het deel “nieuwe perspectieven (creativiteit)” werd hierin mijn onderdeel.
 
 POST IT 2
 Preview:
+![User Centered Design Canvas](images/UCDC.jpg)
 
 Titel:
-Product Thinking toepassen
+User Centered Design Canvas (UCDC) invullen
 Doel:
-Bepalen waar de echte productwaarde van MOBUS zit: niet in de bus als object, maar in een ervaring die gebruikers uit vaste denkpatronen haalt.
+In kaart brengen van de balans tussen businesswaarde (value, viability, feasibility) en de behoeften van de gebruiker (usability, jobs-to-be-done) om de context van MOBUS te begrijpen.
 Perspectief:
-UX/UI + User
+User + Business
+Fase:
+Observe
+Hill:
+Nieuw perspectief
+Principe:
+Focus on User Outcomes
+Kernresultaat:
+Dieperliggend inzicht in de businesscontext en de menselijke behoeften (jobs-to-be-done) waarvoor MOBUS waarde toevoegt.
+
+Uitklapcontent:
+Met wie:
+Intern team
+Waarom casusspecifiek:
+Als ontwerpers is het risico groot om verstrikt te raken in functionaliteiten. Het UCDC en Business Model Canvas hielpen ons de balans te bewaren tussen waarde, haalbaarheid en de behoeften van de organisatie en de mens.
+Hoe uitgevoerd:
+Grasduinen in de branche, lezen van nieuws/jaarverslagen en onderzoeken van verdienmodellen. We analyseerden gebruikersbehoeften en hun 'jobs-to-be-done' (geïnspireerd op 'Understanding the Job' door Clayton Christensen) en legden dit vast op het canvas.
+Output:
+User Centered Design Canvas (UCDC) ingevuld.
+Consequentie voor proces:
+Het vormde de basis van ons begrip van de business- en gebruikerskant, wat leidde tot de behoefte om een heldere productdefinitie op te stellen.
+
+POST IT 8
+Preview:
+
+Titel:
+Productdefinitie bepalen
+Doel:
+De kernbelofte en waarde van MOBUS definiëren om te waken over Problem-Solution-Fit en te voorkomen dat we te snel in features gaan denken.
+Perspectief:
+UX Design + User
 Fase:
 Reflect
 Hill:
@@ -62,19 +93,15 @@ Focus on User Outcomes
 Kernresultaat:
 MOBUS werd gedefinieerd als interactieve creatieve ruimte voor mentale beweging, niet als technologische showcase.
 
-UItklapcontent:
+Uitklapcontent:
+Met wie:
+Volledige MOBUS-projectteam
 Waarom casusspecifiek:
-Bij MOBUS was de verleiding groot om te snel te denken in zichtbare oplossingen zoals schermen, AI, flexibele stoelen, interactieve technologie of de bus als innovatief object. Product Thinking hielp ons om eerst te bepalen wat MOBUS als product moet betekenen voor gebruiker, organisatie, techniek en ervaring.
+Om te voorkomen dat we te snel dachten in concrete oplossingen (zoals VR, schermen, flexibel meubilair). We moesten bepalen wat MOBUS als product moet betekenen voor gebruiker, organisatie, techniek en ervaring.
 Hoe uitgevoerd:
-We analyseerden de MOBUS-case via drie stappen:
-1. Business, Users & Understanding the Job
-We onderzochten welke waarde MOBUS moet leveren voor de organisatie en voor gebruikers. Vanuit business keken we naar HAN, innovatie, mobiliteit en samenwerking. Vanuit user keken we naar structuurgerichte studenten, onderzoekers en medewerkers die uit vaste patronen moeten komen.
-2. Product Thinking en Core UX
-We onderzochten wat de kernervaring moest zijn. Eerst was er twijfel of MOBUS vooral een pronkstuk voor mobiliteitstransitie moest zijn. Later werd duidelijk dat de waarde sterker zit in het aanwakkeren van creativiteit.
-3. Problem-Solution-Fit en Product Definition
-De problem space werd: gebruikers zitten vast in passieve, statische werkhoudingen en standaard denkpatronen. De solution space werd: een verplaatsbare, levende en interactieve creatieve omgeving.
+Op basis van het UCDC hebben we de problem-solution fit geanalyseerd. We stelden de problem space (passieve werkhouding en routine) en de solution space (verplaatsbare, interactieve creatieve omgeving) scherp en formuleerden de core UX.
 Output:
-User Centered Design Canvas, eerste product definition, overzicht van uitdagingen, gebruikersmotivaties, angsten, bestaande oplossingen en eerste core UX-formulering.
+Eerste product definitie, core UX-formulering en problem space definitie.
 Before:
 MOBUS als zichtbare showcase voor mobiliteit, innovatie en energietransitie.
 After:
@@ -118,7 +145,7 @@ Preview:
 Titel:
 Interviews (Business-perspectief ophalen)
 Doel:
-Begrijpen hoe MOBUS binnen HAN waarde krijgt, gedragen wordt en praktisch kan functioneren.
+Achterhalen hoe MOBUS waarde en draagvlak krijgt binnen de HAN.
 Perspectief:
 Business
 Hill:
@@ -126,22 +153,32 @@ Rustige HAN-ruimte
 Principe:
 Diverse Empowered Teams
 Kernresultaat:
-Stakeholders zagen MOBUS niet eenduidig: deels als duurzaam/innovatief pronkstuk, deels als inspirerende werk- en vergaderruimte.
+• MOBUS moet prikkelen zonder te overprikkelen. Opdringerige techniek zorgt juist voor afstand.
+• MOBUS draait om mentale mobiliteit, niet om fysieke verplaatsing.
+• Technologie moet sociale ontmoeting versterken.
+• MOBUS moet duurzaamheid tastbaar en toekomstgericht maken. Zodat duurzaamheid niet "geitenwollensokken" overkomt.
+• Zonder eigenaarschap en beheer wordt MOBUS een dood project.
+• De MOBUS moet als innovatief pronkstuk ingezet kunnen worden.
 
 Uitklapcontent:
 
 Met wie:
-Diverse HAN-stakeholders vanuit organisatie, duurzaamheid, mobiliteit, onderzoek en facilitaire context.
+Diverse HAN medewerkers vanuit organisatie, duurzaamheid, mobiliteit en onderzoek
 Waarom casusspecifiek:
-MOBUS moet niet alleen waardevol zijn voor gebruikers, maar ook passen binnen HAN. Daarom moesten we zicht krijgen op draagvlak, eigenaarschap, regelgeving, onderhoud en praktische inzetbaarheid.
+Naast dat het belangrijk is om te focussen op de ervaring voor de gebruiker, is het voor levensvatbaarheid ook belangrijk dat de MOBUS past binnen de HAN. Daarom moesten we zicht krijgen op eigenaarschap, regelgeving en onderhoud.
 Hoe uitgevoerd:
-We gebruikten semigestructureerde interviews om hun rol, ervaring en blik op MOBUS te begrijpen. We vroegen naar hun visie op de bus, organisatorische voorwaarden, beperkingen en wanneer MOBUS volgens hen waardevol zou zijn.
+Door goed te kijken naar de achtergronden en expertises van de mensen die we interviewden, konden we gericht vragen stellen.
 Output:
 Interviewnotities, stakeholderinzichten, businessperspectieven en input voor empathy maps.
 Evaluatie:
-De interviews maakten duidelijk dat de businesskant MOBUS niet op één manier zag. Sommige stakeholders zagen MOBUS vooral als pronkstuk voor duurzaamheid en autonoom vervoer, terwijl anderen de waarde zagen in een prikkelende vergader- of werkomgeving.
+• MOBUS moet prikkelen zonder te overprikkelen. Opdringerige techniek zorgt juist voor afstand.
+• MOBUS draait om mentale mobiliteit, niet om fysieke verplaatsing.
+• Technologie moet sociale ontmoeting versterken.
+• MOBUS moet duurzaamheid tastbaar en toekomstgericht maken. Zodat duurzaamheid niet "geitenwollensokken" overkomt.
+• Zonder eigenaarschap en beheer wordt MOBUS een dood project.
+• De MOBUS moet als innovatief pronkstuk ingezet kunnen worden.
 Consequentie:
-Deze spanning werd meegenomen naar de reflectie: ontwerpen we MOBUS als showcase van innovatie, of als ruimte die creativiteit en nieuwe perspectieven activeert?
+De inzichten zijn vervolgens verwerkt in Empathy maps. voor elk persoon is een empathy map ingevuld. De empathy maps zijn vervolgens gebruikt tijdens de playback om te kijken wat de meest waardevolle inzichten zijn om mee te nemen naar de conceptfase.
 
 POST IT 5:
 Preview:
@@ -201,30 +238,33 @@ Aanleiding: tijdsdruk
 Uitklapcontent:
 
 Waarom bijgestuurd:
-Door de onverwachte tijdsdruk zou een presentatie vooral zenden worden, terwijl we juist input nodig hadden van de aanwezige business-stakeholders. Daarom hebben we de activiteit aangepast naar een korte associatie-oefening rond anders denken, prikkels en autonomie. Zo konden we ondanks de beperkte tijd toch bruikbare input ophalen.
+Oorspronkelijk hadden we ruim 15 minuten om onze casus te presenteren, tijdens de worksop werd dit ingekort naar 5 minuten. Daarom hebben we bijgestuurd en gekozen voor een korte associatie oefening rond 3 relevante begrippen: anders denken, prikkels en autonoom. We verzochten de deelnemers alles op te schrijven waar ze aan dachten.
 
 
 Datum:
 5 maart 2026
 Met wie:
-Business-stakeholders rond MOBUS, waaronder aanwezigen vanuit HAN en het College van Bestuur.
+Business-stakeholders, aanwezigen vanuit HAN leidings posities zoals het college van bestuur.
 Waarom casusspecifiek:
-Tijdens Connectr waren vooral stakeholders aanwezig vanuit de businesskant van de case. Omdat MOBUS ook organisatorisch begrepen en gedragen moet worden, hebben we deze groep actief betrokken in ons vooronderzoek.
+Tijdens Connectr waren vooral stakeholders aanwezig vanuit de businesskant. Omdat MOBUS ook vanuit dit punt begrepen moet worden hebben we deze groep actief betrokken in ons onderzoek
 
 
 
 Hoe uitgevoerd:
-Oorspronkelijk hadden we ruim 15 minuten om onze richting toe te lichten en input op te halen. Tijdens de workshop werd dit ingekort naar 5 minuten. Daarom kozen we voor een snelle associatie-oefening rond drie begrippen: anders denken, prikkels en autonoom.
+Oorspronkelijk hadden we ruim 15 minuten om onze casus te presenteren, tijdens de worksop werd dit ingekort naar 5 minuten. Daarom hebben we bijgestuurd en gekozen voor een korte associatie oefening rond 3 relevante begrippen: anders denken, prikkels en autonoom. We verzochten de deelnemers alles op te schrijven waar ze aan dachten.
 Output:
 Gedigitaliseerde associaties rond anders denken, prikkels en autonoom.
 Resultaat:
-Bij “anders denken” kwamen woorden als inspiratie, vrijheid, out of the box en onbekende omgeving terug. Bij “prikkels” zagen we zowel positieve als negatieve associaties: licht, geluid en inspiratie, maar ook onrust, afleiding en irritatie. Bij “autonoom” kwamen zelfstandigheid, AI en vrijheid terug, maar ook spanning rond niet zelf beslissen.
+• Autonomie wordt interessant wanneer MOBUS onverwachte momenten creëert, maar zonder dat gebruikers volledig de controle kwijtraken.
+• Prikkels worden niet alleen als inspiratie gezien, maar ook als iets dat kan schuren of prikken.
+• Technologie kan de ervaring koud of eenzaam maken als er geen sociale interactie tegenover staat.
+• Anders denken wordt gekoppeld aan vrijheid, maar kan snel te vaag worden zonder richting.
 Before:
 Onze richting toelichten en daarna input ophalen.
 After:
 Direct een korte associatie-oefening inzetten.
 Consequentie:
-Ondanks de tijdsdruk konden we toch relevante input verzamelen. De output maakte zichtbaar dat MOBUS moet prikkelen, maar niet overweldigen.
+De inzichten zijn meegenomen naar de playback, waar ze besproken werden en mede de hills van de concept fase bepaald hebben.
 
 POST IT 7:
 Preview:

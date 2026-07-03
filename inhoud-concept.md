@@ -131,7 +131,9 @@ Voorbeelden van conceptrichtingen:
 - Mo-bubbel-bus
 Output:
 Conceptposters, conceptnamen, conceptuitleg en eerste visuele richtingen.
-![Conceptposters](images/conceptposters.png)
+![De Speelse Blokkade](images/concept_speelse_blokkade.jpg)
+![De Cognitieve Coupé](images/concept_cognitieve_coupe.jpg)
+![Bouw eerst, Praat later](images/concept_bouw_eerst_praat_later.jpg)
 Consequentie voor proces:
 De posters maakten het mogelijk om niet alleen over ideeën te praten, maar concepten actief te vergelijken, bevragen en filteren.
 
@@ -185,3 +187,5 @@ Status:
 Voltooid
 
 De Concept-fase eindigde met de keuze voor De Denk-Doe Bus. Dit concept sluit beter aan op de kern van MOBUS: gebruikers fysiek en mentaal in beweging brengen door fysieke input, digitale verwerking en subtiele ondersteuning vanuit de bus. De Ademendr Wagon bleef interessant, maar viel af omdat het te individueel was en te weinig samenwerking ondersteunde.
+
+![Gekozen Concept: De Denk-Doe Bus](images/concept_denk_doe_bus.jpg)
